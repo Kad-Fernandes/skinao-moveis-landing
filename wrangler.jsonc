@@ -20,6 +20,6 @@
   "vars": {
     // ID público do OAuth App do GitHub. O segredo NÃO fica aqui:
     // é cadastrado na Cloudflare como secret GITHUB_CLIENT_SECRET.
-    "GITHUB_CLIENT_ID": "PREENCHER_DEPOIS"
+    "GITHUB_CLIENT_ID": "Ov23liZz1jcICmcrWFOZ"
   }
 }
