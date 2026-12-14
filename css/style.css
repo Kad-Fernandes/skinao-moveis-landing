@@ -827,3 +827,47 @@ footer p {
 .whatsapp-flutuante:hover {
   transform: scale(1.1);
 }
+
+/* ==========================================================================
+   11. FORMULÁRIO — ESTADOS E PROTEÇÃO
+   ========================================================================== */
+/* Campo-isca anti-robô: fora da tela, mas ainda presente no HTML */
+.campo-isca {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.btn-enviar:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+/* Mensagem exibida depois do envio */
+.orcamento-confirmacao {
+  text-align: center;
+  padding: 20px;
+}
+
+.orcamento-confirmacao h3 {
+  color: var(--color-blue);
+  margin-bottom: 10px;
+}
+
+.orcamento-confirmacao h3:focus {
+  outline: none;
+}
+
+.orcamento-confirmacao p {
+  color: var(--color-text-gray);
+  margin-bottom: 20px;
+}
+
+.orcamento-confirmacao .btn-enviar {
+  display: inline-block;
+  text-decoration: none;
+  padding: 14px 28px;
+}

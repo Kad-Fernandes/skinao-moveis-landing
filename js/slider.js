@@ -1,10 +1,38 @@
 /* ==========================================================================
    0. CONECTIVIDADE (SUPABASE)
+   A chave abaixo é a chave PÚBLICA (anon), feita para ficar no navegador.
+   A proteção dos dados depende das políticas RLS da tabela no Supabase.
    ========================================================================== */
 const SUPABASE_URL = 'https://shvivhfpfhcrurtfeowd.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNodml2aGZwZmhjcnVydGZlb3dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNTQxMTcsImV4cCI6MjEwMDkzMDExN30.vAB1FDSrFHb-hDNBpGp1RNmslOR23QAt-ToAU0p-SAQ';
 
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+// Grava o lead direto na API REST do Supabase (sem SDK externo).
+// Se o Supabase estiver fora do ar, o cliente segue para o WhatsApp
+// normalmente: o atendimento nunca depende do banco.
+async function salvarLead(dados) {
+    const controle = new AbortController();
+    const limite = setTimeout(() => controle.abort(), 8000);
+
+    try {
+        const resposta = await fetch(`${SUPABASE_URL}/rest/v1/solicitacoes`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                apikey: SUPABASE_ANON_KEY,
+                Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                Prefer: 'return=minimal'
+            },
+            body: JSON.stringify(dados),
+            keepalive: true, // conclui o envio mesmo se a aba perder o foco
+            signal: controle.signal
+        });
+        return resposta.ok;
+    } catch {
+        return false;
+    } finally {
+        clearTimeout(limite);
+    }
+}
 
 /* ==========================================================================
    1. SLIDESHOW AUTOMÁTICO (Hero)
@@ -32,81 +60,97 @@ function iniciarTodosOsSliders() {
 /* ==========================================================================
    2. FORMULÁRIO DE ORÇAMENTO
    ========================================================================== */
-// 2.1 Máscara de telefone + envio da solicitação via WhatsApp
+const WHATSAPP_VENDAS = '556732682280';
+
+// 2.1 Máscara: (XX) XXXX-XXXX para fixo (10 dígitos) e (XX) XXXXX-XXXX para celular (11)
+function formatarTelefone(valor) {
+    const d = valor.replace(/\D/g, '').substring(0, 11);
+    if (d.length === 0) return '';
+    if (d.length <= 2) return `(${d}`;
+    if (d.length <= 6) return `(${d.substring(0, 2)}) ${d.substring(2)}`;
+    const meio = d.length === 11 ? 7 : 6;
+    return `(${d.substring(0, 2)}) ${d.substring(2, meio)}-${d.substring(meio)}`;
+}
+
 function configurarFormularioOrcamento() {
     const form = document.getElementById('formOrcamento');
     const inputTelefone = document.getElementById('telefone');
-
     if (!form || !inputTelefone) return;
 
-    // Máscara para celular: (XX) XXXXX-XXXX ou (XX) XXXX-XXXX
-    inputTelefone.addEventListener('input', (e) => {
-        let value = e.target.value.replace(/\D/g, '');
-        if (value.length > 11) value = value.substring(0, 11);
+    const botao = form.querySelector('.btn-enviar');
+    let enviando = false;
 
-        if (value.length > 6) {
-            e.target.value = `(${value.substring(0, 2)}) ${value.substring(2, 7)}-${value.substring(7)}`;
-        } else if (value.length > 2) {
-            e.target.value = `(${value.substring(0, 2)}) ${value.substring(2)}`;
-        } else if (value.length > 0) {
-            e.target.value = `(${value}`;
-        } else {
-            e.target.value = '';
-        }
+    inputTelefone.addEventListener('input', () => {
+        inputTelefone.value = formatarTelefone(inputTelefone.value);
+        const digitos = inputTelefone.value.replace(/\D/g, '').length;
+        inputTelefone.setCustomValidity(
+            digitos === 0 || digitos >= 10 ? '' : 'Informe o telefone com DDD (10 ou 11 números).'
+        );
     });
 
-    form.addEventListener('submit', async function (e) {
+    form.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (enviando) return;          // evita duplo clique
+        if (!form.reportValidity()) return;
 
-        // Pega os dados digitados pelo cliente
-        const nome = document.getElementById('nome').value;
-        const telefone = document.getElementById('telefone').value;
-        const selectInteresse = document.getElementById("interesse");
-        const interesseValue = selectInteresse.value;
-        const interesseTexto = selectInteresse.options[selectInteresse.selectedIndex].text;
-        const mensagem = document.getElementById('mensagem').value;
+        const select = document.getElementById('interesse');
+        const dados = {
+            nome: document.getElementById('nome').value.trim(),
+            telefone: inputTelefone.value.trim(),
+            interesse: select.value,
+            mensagem: document.getElementById('mensagem').value.trim()
+        };
+        const interesseTexto = select.options[select.selectedIndex].text;
 
-        try {
-            // 1. Salva o lead no Supabase
-            const { error } = await supabaseClient
-                .from('solicitacoes')
-                .insert([
-                    { 
-                        nome: nome, 
-                        telefone: telefone, 
-                        interesse: interesseValue, 
-                        mensagem: mensagem 
-                    }
-                ]);
+        const textoWhatsapp = `Olá! Meu nome é *${dados.nome}*.\n` +
+                              `Interesse: *${interesseTexto}*` +
+                              (dados.mensagem ? `\nMensagem: ${dados.mensagem}` : '');
+        const url = `https://wa.me/${WHATSAPP_VENDAS}?text=${encodeURIComponent(textoWhatsapp)}`;
 
-            if (error) {
-                console.error('Erro ao salvar no banco:', error);
-            } else {
-                console.log('Lead salvo com sucesso no Supabase!');
-            }
-        } catch (err) {
-            console.error('Erro de conexão:', err);
-        }
+        enviando = true;
+        botao.disabled = true;
+        botao.textContent = 'Abrindo o WhatsApp…';
 
-        // 2. Monta a mensagem e redireciona pro WhatsApp normalmente
-        const textoWhatsapp = `Olá! Meu nome é *${nome}*.\n` +
-                            `Interesse: *${interesseTexto}*\n` +
-                            `Mensagem: ${mensagem}`;
+        // Abre o WhatsApp no mesmo instante do clique: navegadores (principalmente
+        // o Safari do iPhone) bloqueiam janelas abertas depois de uma espera.
+        const janela = window.open(url, '_blank');
+        if (janela) janela.opener = null;
 
-        const url = `https://wa.me/556732682280?text=${encodeURIComponent(textoWhatsapp)}`;
-        window.open(url, '_blank');
+        // Campo-isca invisível: humanos não preenchem; robôs sim.
+        const isca = form.querySelector('input[name="empresa"]');
+        if (!isca || isca.value === '') salvarLead(dados);
 
-        // 3. Mostra confirmação visual pro cliente
-        const orcamentoContainer = document.querySelector('.orcamento-container');
-        orcamentoContainer.innerHTML = `
-            <div style="text-align: center; padding: 20px;">
-                <h3 style="color: var(--color-blue); margin-bottom: 10px;">Solicitação Enviada!</h3>
-                <p style="color: var(--color-text-gray);">Se o WhatsApp não abriu automaticamente, 
-                    <a href="${url}" target="_blank" style="color: var(--color-blue); font-weight:700;">CLIQUE AQUI!</a>.
-                </p>
-            </div>
-        `;
+        mostrarConfirmacao(url, Boolean(janela));
     });
+}
+
+// 2.2 Substitui o formulário pela mensagem de confirmação
+function mostrarConfirmacao(url, whatsappAbriu) {
+    const container = document.querySelector('.orcamento-container');
+
+    const caixa = document.createElement('div');
+    caixa.className = 'orcamento-confirmacao';
+    caixa.setAttribute('role', 'status');
+
+    const titulo = document.createElement('h3');
+    titulo.textContent = whatsappAbriu ? 'Quase lá! Finalize no WhatsApp' : 'Falta só um passo!';
+
+    const texto = document.createElement('p');
+    texto.textContent = whatsappAbriu
+        ? 'Abrimos o WhatsApp com a sua mensagem pronta. É só tocar em enviar. Se ele não abriu, use o botão abaixo.'
+        : 'Toque no botão abaixo para enviar sua mensagem pelo WhatsApp.';
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.className = 'btn-enviar';
+    link.textContent = 'Abrir o WhatsApp';
+
+    caixa.append(titulo, texto, link);
+    container.replaceChildren(caixa);
+    titulo.setAttribute('tabindex', '-1');
+    titulo.focus();
 }
 
 

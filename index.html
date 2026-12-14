@@ -316,12 +316,12 @@
                 <form action="#" method="POST" class="form-orcamento" id="formOrcamento">
                     <div class="form-grupo">
                         <label for="nome">Nome Completo</label>
-                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" autocomplete="name" minlength="3" maxlength="100" required>
                     </div>
 
                     <div class="form-grupo">
                         <label for="telefone">WhatsApp / Telefone</label>
-                        <input type="tel" id="telefone" name="telefone" placeholder="(67) 99999-9999" required>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(67) 99999-9999" autocomplete="tel-national" inputmode="tel" maxlength="15" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Telefone com DDD, ex.: (67) 99999-9999" required>
                     </div>
 
                     <div class="form-grupo">
@@ -340,7 +340,13 @@
 
                     <div class="form-grupo">
                         <label for="mensagem">Mensagem (Opcional)</label>
-                        <textarea id="mensagem" name="mensagem" rows="4" placeholder="Descreva brevemente o que você procura..."></textarea>
+                        <textarea id="mensagem" name="mensagem" rows="4" maxlength="1000" placeholder="Descreva brevemente o que você procura..."></textarea>
+                    </div>
+
+                    <!-- Campo-isca anti-robô: invisível para pessoas, não preencher -->
+                    <div class="campo-isca" aria-hidden="true">
+                        <label for="empresa">Empresa</label>
+                        <input type="text" id="empresa" name="empresa" tabindex="-1" autocomplete="off">
                     </div>
 
                     <button type="submit" class="btn-enviar">Enviar Solicitação</button>
@@ -397,7 +403,6 @@
     </a>
 
         <!-- ==================== 11. CONEXOES JS ==================== -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/slider.js"></script>
 </body>
 </html>
