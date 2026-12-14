@@ -42,26 +42,8 @@
     <!-- ── CSS Unificado ──────────────────────────────────────── -->
     <link rel="stylesheet" href="css/institucional.css">
 
-    <!-- ── Google Analytics GA4 ───────────────────────────────── -->
-    <!--
-        O GA4 só é inicializado APÓS o usuário aceitar os cookies.
-        O banner de cookies (no final do body) controla isso via JS.
-        O script abaixo é carregado mas fica em modo 'denied' por padrão.
-    -->
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){ dataLayer.push(arguments); }
-        gtag('consent', 'default', {
-            analytics_storage: 'denied',
-            ad_storage:        'denied',
-            wait_for_update:   500
-        });
-    </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GJH52SMKMX"></script>
-    <script>
-        gtag('js', new Date());
-        gtag('config', 'G-GJH52SMKMX', { send_page_view: true });
-    </script>
+    <!-- ── Google Analytics GA4: carregado SOMENTE após o visitante aceitar
+         os cookies (ver "Consentimento de cookies" em js/institucional.js) ── -->
 
     <!-- ── Schema.org — FurnitureStore (SEO local) ────────────── -->
     <script type="application/ld+json">
@@ -381,6 +363,11 @@
         </div>
         <div class="container footer-bottom">
             <p>© <span id="ano"></span> Skinão Móveis. Todos os direitos reservados.</p>
+            <p class="footer-legal">
+                <a href="/privacidade.html">Política de Privacidade</a>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="link-cookies" id="abrirPreferenciasCookies">Preferências de cookies</button>
+            </p>
         </div>
     </footer>
 
@@ -394,13 +381,16 @@
         </a>
     </div>
 
-    <!-- Banner de Cookies -->
-    <div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-hidden="true">
+    <!-- Banner de cookies (LGPD): o Google Analytics só carrega após "Aceitar" -->
+    <section class="cookie-banner" id="cookieBanner" aria-label="Aviso de cookies" hidden>
         <div class="cookie-content">
-            <p>Usamos cookies para melhorar sua experiência e analisar nosso tráfego. Ao continuar navegando, você concorda com a nossa política.</p>
-            <button id="accept-cookies" class="button button-yellow">Entendi</button>
+            <p>Usamos cookies do Google Analytics para entender como o site é usado e melhorá-lo. Eles só são ativados se você aceitar. <a href="/privacidade.html">Saiba mais</a>.</p>
+            <div class="cookie-botoes">
+                <button type="button" class="button button-ghost" data-consentimento="denied">Recusar</button>
+                <button type="button" class="button button-yellow" data-consentimento="granted">Aceitar</button>
+            </div>
         </div>
-    </div>
+    </section>
 
     <!-- JavaScript Unificado -->
     <script src="js/institucional.js"></script>

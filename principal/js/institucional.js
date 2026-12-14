@@ -162,44 +162,103 @@
     }
  
 
-    // ── Banner de Cookies & GA4 Consent ─────────────────────────────
-    const cookieBanner = document.getElementById('cookie-banner');
-    const btnAcceptCookies = document.getElementById('accept-cookies');
-    const COOKIE_NAME = 'skinao_cookies_accepted';
+    // ── Consentimento de cookies (LGPD) + Google Analytics ─────────
+    // O GA NÃO carrega até o visitante clicar em "Aceitar". A escolha é a
+    // mesma chave usada na landing: quem já respondeu lá não é perguntado aqui.
+    const GA_ID = 'G-GJH52SMKMX';
+    const CHAVE_CONSENTIMENTO = 'skinao_consentimento_cookies';
 
-    // Se ainda não aceitou, mostra banner após 1s
-    if (cookieBanner && !localStorage.getItem(COOKIE_NAME)) {
-        setTimeout(() => {
-            cookieBanner.classList.add('visible');
-            cookieBanner.setAttribute('aria-hidden', 'false');
-        }, 1000);
-    }
+    const carregarGoogleAnalytics = () => {
+        if (window.gaCarregado) return;
+        window.gaCarregado = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', GA_ID, { anonymize_ip: true });
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+        document.head.appendChild(script);
+    };
 
-    // Se já aceitou anteriormente, atualiza o consent do GA4 imediatamente
-    if (localStorage.getItem(COOKIE_NAME)) {
-        if (typeof gtag === 'function') {
-            gtag('consent', 'update', {
-                'analytics_storage': 'granted',
-                'ad_storage': 'granted'
+    const cookieBanner = document.getElementById('cookieBanner');
+    const linkPreferencias = document.getElementById('abrirPreferenciasCookies');
+
+    if (cookieBanner) {
+        let escolha = null;
+        try { escolha = localStorage.getItem(CHAVE_CONSENTIMENTO); } catch { /* navegação privada */ }
+
+        if (escolha === 'granted') carregarGoogleAnalytics();
+        if (escolha !== 'granted' && escolha !== 'denied') cookieBanner.hidden = false;
+
+        cookieBanner.querySelectorAll('[data-consentimento]').forEach(botao => {
+            botao.addEventListener('click', () => {
+                const valor = botao.dataset.consentimento;
+                try { localStorage.setItem(CHAVE_CONSENTIMENTO, valor); } catch { /* ignora */ }
+                cookieBanner.hidden = true;
+                if (valor === 'granted') carregarGoogleAnalytics();
+                else if (window.gaCarregado) window.location.reload(); // revogou: descarrega o GA
+            });
+        });
+
+        if (linkPreferencias) {
+            linkPreferencias.addEventListener('click', () => {
+                cookieBanner.hidden = false;
+                // Bloqueadores (Brave, uBlock…) escondem avisos de cookies: explica em vez de "não fazer nada"
+                if (cookieBanner.offsetHeight === 0) {
+                    let aviso = document.getElementById('avisoCookiesBloqueado');
+                    if (!aviso) {
+                        aviso = document.createElement('span');
+                        aviso.id = 'avisoCookiesBloqueado';
+                        aviso.className = 'aviso-bloqueado';
+                        aviso.setAttribute('role', 'status');
+                        linkPreferencias.closest('p').after(aviso);
+                    }
+                    aviso.textContent = 'Seu navegador está bloqueando o aviso de cookies. Enquanto isso, o Google Analytics continua desativado para você.';
+                    return;
+                }
+                cookieBanner.querySelector('[data-consentimento]').focus();
             });
         }
     }
 
-    if (btnAcceptCookies && cookieBanner) {
-        btnAcceptCookies.addEventListener('click', () => {
-            localStorage.setItem(COOKIE_NAME, 'true');
-            cookieBanner.classList.remove('visible');
-            cookieBanner.setAttribute('aria-hidden', 'true');
-            
-            // Atualiza Google Analytics
-            if (typeof gtag === 'function') {
-                gtag('consent', 'update', {
-                    'analytics_storage': 'granted',
-                    'ad_storage': 'granted'
-                });
-            }
+    // ── Eventos de conversão (só para quem aceitou os cookies) ─────
+    const registrarEvento = (nome, parametros) => {
+        if (window.gaCarregado && typeof window.gtag === 'function') window.gtag('event', nome, parametros);
+    };
+    const origemDoClique = (el) => {
+        if (el.closest('.whatsapp-flutuante')) return 'botao_flutuante';
+        if (el.closest('footer')) return 'rodape';
+        if (el.closest('header')) return 'menu';
+        const secao = el.closest('section');
+        return secao ? (secao.id || secao.classList[0] || 'secao') : 'outro';
+    };
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        const origem = `${location.pathname.split('/').pop() || 'index'}:${origemDoClique(link)}`;
+        if (href.includes('wa.me/')) registrarEvento('clique_whatsapp', { origem });
+        else if (href.startsWith('tel:')) registrarEvento('clique_telefone', { origem });
+        else if (href.includes('google.com/maps') || href.includes('maps.app.goo.gl')) registrarEvento('clique_rota', { origem });
+    });
+
+    // ── Mapa sob demanda (página de contato) ──────────────────────
+    document.querySelectorAll('.mapa-fachada').forEach(fachada => {
+        const botao = fachada.querySelector('.btn-carregar-mapa');
+        if (!botao) return;
+        botao.addEventListener('click', () => {
+            const iframe = document.createElement('iframe');
+            iframe.src = fachada.dataset.src;
+            iframe.width = '100%';
+            iframe.height = '280';
+            iframe.loading = 'lazy';
+            iframe.referrerPolicy = 'no-referrer-when-downgrade';
+            iframe.allowFullscreen = true;
+            iframe.title = 'Mapa de localização da loja Skinão Móveis em Bodoquena';
+            fachada.replaceWith(iframe);
         });
-    }
+    });
 
     // ── Indicador "Aberto agora / Fechado" (página de contato) ──────
     // Horário: Seg–Sex 08h–18h · Sáb 08h–12h · Dom fechado.

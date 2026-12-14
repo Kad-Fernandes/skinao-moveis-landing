@@ -253,6 +253,11 @@
     </div>
     <div class="container footer-bottom">
         <p>© <span id="ano"></span> Skinão Móveis. Todos os direitos reservados.</p>
+            <p class="footer-legal">
+                <a href="/privacidade.html">Política de Privacidade</a>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="link-cookies" id="abrirPreferenciasCookies">Preferências de cookies</button>
+            </p>
     </div>
 </footer>
 
@@ -272,6 +277,17 @@
     <img src="" alt="" id="lightboxImg">
 </div>
  
+
+    <!-- Banner de cookies (LGPD): o Google Analytics só carrega após "Aceitar" -->
+    <section class="cookie-banner" id="cookieBanner" aria-label="Aviso de cookies" hidden>
+        <div class="cookie-content">
+            <p>Usamos cookies do Google Analytics para entender como o site é usado e melhorá-lo. Eles só são ativados se você aceitar. <a href="/privacidade.html">Saiba mais</a>.</p>
+            <div class="cookie-botoes">
+                <button type="button" class="button button-ghost" data-consentimento="denied">Recusar</button>
+                <button type="button" class="button button-yellow" data-consentimento="granted">Aceitar</button>
+            </div>
+        </div>
+    </section>
 
 <script src="js/institucional.js"></script>
 </body>
