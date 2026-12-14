@@ -34,9 +34,11 @@
     <link rel="apple-touch-icon" href="imagens/logos/favicons/apple-touch-icon.png">
     <link rel="manifest" href="imagens/logos/favicons/site.webmanifest">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Carrega primeiro a foto do topo (maior elemento da tela) -->
+    <link rel="preload" as="image" href="imagens/Carrocel/carrocel1.jpg" imagesrcset="imagens/Carrocel/carrocel1-768.webp 768w, imagens/Carrocel/carrocel1-1280.webp 1280w, imagens/Carrocel/carrocel1.jpg 1500w" imagesizes="100vw" fetchpriority="high">
 
     <link rel="stylesheet" href="css/style.css">
     <meta name="google-site-verification" content="zLUxI63B53K227_M6mjFbfmGLEFGel3RpwIQPoHMVcg" />
@@ -127,9 +129,9 @@
         <section id="inicio">
             <!-- 2.1 Slideshow de fundo -->
             <div class="hero-slides slider-container" aria-hidden="true">
-                <img src="imagens/Carrocel/carrocel1.jpg" class="slide active" alt="" width="6000" height="4000">
-                <img src="imagens/Carrocel/carrocel2.jpg" class="slide" alt="" width="6000" height="4000">
-                <img src="imagens/Carrocel/carrocel3.jpg" class="slide" alt="" width="3460" height="2460">
+                <img src="imagens/Carrocel/carrocel1.jpg" srcset="imagens/Carrocel/carrocel1-768.webp 768w, imagens/Carrocel/carrocel1-1280.webp 1280w, imagens/Carrocel/carrocel1.jpg 1500w" sizes="100vw" class="slide active" alt="" width="1500" height="1000" fetchpriority="high">
+                <img src="imagens/Carrocel/carrocel2.jpg" srcset="imagens/Carrocel/carrocel2-768.webp 768w, imagens/Carrocel/carrocel2-1280.webp 1280w, imagens/Carrocel/carrocel2.jpg 1500w" sizes="100vw" class="slide" alt="" width="1500" height="1000" loading="lazy">
+                <img src="imagens/Carrocel/carrocel3.jpg" srcset="imagens/Carrocel/carrocel3-768.webp 768w, imagens/Carrocel/carrocel3.jpg 865w" sizes="100vw" class="slide" alt="" width="865" height="614" loading="lazy">
             </div>
 
             <!-- 2.2 Conteúdo (título, texto e botão) -->

@@ -1,9 +1,43 @@
 /* ==========================================================================
+   FONTES (Poppins hospedada no próprio site — licença em fonts/OFL.txt)
+   ========================================================================== */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins-700.woff2") format("woff2");
+}
+/* Fonte reserva com as medidas da Poppins: o texto não "pula" quando ela chega */
+@font-face {
+  font-family: "Poppins Fallback";
+  src: local("Arial");
+  ascent-override: 93.62%;
+  descent-override: 31.21%;
+  line-gap-override: 8.92%;
+  size-adjust: 112.16%;
+}
+
+/* ==========================================================================
    0. BASE GLOBAL (Variáveis & Reset)
    ========================================================================== */
 
 :root {
-  --font-primary: "Poppins", sans-serif;
+  --font-primary: "Poppins", "Poppins Fallback", sans-serif;
 
   /* Cores Principais */
   --color-blue: #1a2b5e;
