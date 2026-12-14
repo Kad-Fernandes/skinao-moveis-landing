@@ -216,7 +216,88 @@ function aplicarPapeis(slides, indiceAtual) {
 }
 
 /* ==========================================================================
-   4. AJUSTES NO FOOTER (HTML)
+   4. CONSENTIMENTO DE COOKIES (LGPD) + GOOGLE ANALYTICS
+   ========================================================================== */
+// O Google Analytics NÃO é carregado até o visitante clicar em "Aceitar".
+// A escolha fica salva no navegador e pode ser mudada pelo link do rodapé.
+const GA_ID = 'G-GJH52SMKMX';
+const CHAVE_CONSENTIMENTO = 'skinao_consentimento_cookies';
+
+function carregarGoogleAnalytics() {
+    if (window.gaCarregado) return;
+    window.gaCarregado = true;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { anonymize_ip: true });
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(script);
+}
+
+function configurarConsentimentoCookies() {
+    const banner = document.getElementById('cookieBanner');
+    const linkPreferencias = document.getElementById('abrirPreferenciasCookies');
+    if (!banner) return;
+
+    let escolha = null;
+    try { escolha = localStorage.getItem(CHAVE_CONSENTIMENTO); } catch { /* navegação privada */ }
+
+    if (escolha === 'granted') carregarGoogleAnalytics();
+    if (escolha !== 'granted' && escolha !== 'denied') banner.hidden = false;
+
+    banner.querySelectorAll('[data-consentimento]').forEach(botao => {
+        botao.addEventListener('click', () => {
+            const valor = botao.dataset.consentimento;
+            try { localStorage.setItem(CHAVE_CONSENTIMENTO, valor); } catch { /* ignora */ }
+            banner.hidden = true;
+
+            if (valor === 'granted') {
+                carregarGoogleAnalytics();
+            } else if (window.gaCarregado) {
+                // Revogou depois de ter aceitado: recarrega para descarregar o Analytics
+                window.location.reload();
+            }
+        });
+    });
+
+    if (linkPreferencias) {
+        linkPreferencias.addEventListener('click', () => {
+            banner.hidden = false;
+            banner.querySelector('[data-consentimento]').focus();
+        });
+    }
+}
+
+/* ==========================================================================
+   5. MAPA SOB DEMANDA
+   ========================================================================== */
+// Troca o bloco de endereço pelo mapa do Google só quando o visitante pede.
+function configurarMapaSobDemanda() {
+    document.querySelectorAll('.mapa-fachada').forEach(fachada => {
+        const botao = fachada.querySelector('.btn-carregar-mapa');
+        if (!botao) return;
+
+        botao.addEventListener('click', () => {
+            const iframe = document.createElement('iframe');
+            iframe.src = fachada.dataset.src;
+            iframe.width = '100%';
+            iframe.height = '320';
+            iframe.loading = 'lazy';
+            iframe.referrerPolicy = 'no-referrer-when-downgrade';
+            iframe.allowFullscreen = true;
+            iframe.title = 'Mapa de localização da loja Skinão Móveis em Bodoquena';
+            iframe.className = 'mapa-iframe';
+            fachada.replaceWith(iframe);
+        });
+    });
+}
+
+/* ==========================================================================
+   6. AJUSTES NO FOOTER (HTML)
    ========================================================================== */
 // Atualiza o ano do footer automaticamente para o ano em vigor.
 const spanAno = document.getElementById('ano');
@@ -225,10 +306,12 @@ if (spanAno) {
 }
 
 /* ==========================================================================
-   5. INICIALIZAÇÃO GERAL
+   7. INICIALIZAÇÃO GERAL
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
     iniciarTodosOsSliders();
     configurarFormularioOrcamento();
     configurarPeekingAmbientes();
+    configurarConsentimentoCookies();
+    configurarMapaSobDemanda();
 });

@@ -4,15 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- GOOGLE ANALYTICS(gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GJH52SMKMX"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      
-      gtag('config', 'G-GJH52SMKMX');
-    </script>
+    <!-- GOOGLE ANALYTICS: carregado SOMENTE após o visitante aceitar os cookies
+         (ver bloco "Consentimento de cookies" em js/slider.js) -->
 
     <title>Skinão Móveis - Loja de Móveis e Eletrodomésticos em Bodoquena, MS</title>
     <meta name="description" content="A melhor loja de móveis e eletrodomésticos de Bodoquena e região. Transforme sua casa com qualidade e o melhor atendimento presencial e online.">
@@ -350,6 +343,11 @@
                     </div>
 
                     <button type="submit" class="btn-enviar">Enviar Solicitação</button>
+
+                    <p class="form-aviso">
+                        Usamos seu nome e telefone apenas para responder a este pedido.
+                        Saiba mais na nossa <a href="privacidade.html">Política de Privacidade</a>.
+                    </p>
                 </form>
             </div>
         </section>
@@ -377,8 +375,12 @@
 
                 <!-- 8.2 Mapa incorporado -->
                 <div class="mapa-localizacao">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d269.7660174419457!2d-56.67761502640913!3d-20.552188780992193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1783719005184!5m2!1spt-BR!2sbr" width="100%" height="320" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de localização da loja Skinão Móveis em Bodoquena">
-                    </iframe>
+                    <!-- O mapa do Google só carrega quando o visitante pede (privacidade e velocidade) -->
+                    <div class="mapa-fachada" data-src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d269.7660174419457!2d-56.67761502640913!3d-20.552188780992193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1783719005184!5m2!1spt-BR!2sbr">
+                        <p>Av. Manoel Rodrigues de Oliveira, 600<br>Bodoquena - MS</p>
+                        <button type="button" class="btn-carregar-mapa">Mostrar mapa aqui</button>
+                        <small>Ao mostrar o mapa, o Google recebe dados da sua navegação.</small>
+                    </div>
                 </div>
             </div>
         </section>
@@ -393,8 +395,26 @@
 
         <p>Segunda a Sexta, das 08h às 18h - Sábados, das 08h às 12h</p>
 
-        <p>&copy; <span id="ano">2025</span> SKINÃO MÓVEIS. Todos os direitos reservados.</p>
+        <p>&copy; <span id="ano">2026</span> SKINÃO MÓVEIS. Todos os direitos reservados.</p>
+
+        <p class="footer-links">
+            <a href="privacidade.html">Política de Privacidade</a>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="link-cookies" id="abrirPreferenciasCookies">Preferências de cookies</button>
+        </p>
     </footer>
+
+    <!-- ==================== BANNER DE COOKIES (LGPD) ==================== -->
+    <section class="cookie-banner" id="cookieBanner" aria-label="Aviso de cookies" hidden>
+        <p>
+            Usamos cookies do Google Analytics para entender como o site é usado e melhorá-lo.
+            Eles só são ativados se você aceitar. <a href="privacidade.html">Saiba mais</a>.
+        </p>
+        <div class="cookie-botoes">
+            <button type="button" class="cookie-btn" data-consentimento="denied">Recusar</button>
+            <button type="button" class="cookie-btn" data-consentimento="granted">Aceitar</button>
+        </div>
+    </section>
 
     <!-- ==================== 10. BOTÃO FLUTUANTE (WHATSAPP) ==================== -->
     <a href="https://wa.me/556732682280?text=Olá!%20Gostaria%20de%20receber%20um%20atendimento."

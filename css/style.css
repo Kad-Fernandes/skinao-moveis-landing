@@ -876,3 +876,218 @@ footer p {
   text-decoration: none;
   padding: 14px 28px;
 }
+
+/* ==========================================================================
+   12. PRIVACIDADE (aviso do formulário, rodapé, banner de cookies, mapa)
+   ========================================================================== */
+.form-aviso {
+  font-size: 0.85rem;
+  color: var(--color-text-gray);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.form-aviso a,
+.cookie-banner a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* 12.1 Links do rodapé */
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.footer-links a,
+.link-cookies {
+  color: var(--color-text-white);
+  font: inherit;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* 12.2 Banner de cookies: compacto, com Aceitar e Recusar do mesmo tamanho */
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10000; /* acima do botão flutuante do WhatsApp */
+  max-width: 720px;
+  margin: 0 auto;
+  background-color: var(--color-blue);
+  color: var(--color-text-white);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cookie-banner[hidden] {
+  display: none;
+}
+
+/* Neutraliza a regra genérica "section > p" (cor cinza, centralizado, margem) */
+.cookie-banner > p {
+  color: var(--color-text-white);
+  text-align: left;
+  font-size: inherit;
+  margin: 0;
+}
+
+.cookie-botoes {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cookie-btn {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-width: 100px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid var(--color-yellow);
+  background-color: transparent;
+  color: var(--color-text-white);
+}
+
+.cookie-btn[data-consentimento="granted"] {
+  background-color: var(--color-yellow);
+  color: var(--color-blue);
+}
+
+@media (max-width: 600px) {
+  .cookie-banner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px 16px;
+    font-size: 0.85rem;
+  }
+  .cookie-btn {
+    flex: 1;
+  }
+}
+
+/* 12.3 Mapa carregado sob demanda */
+.mapa-fachada {
+  min-height: 320px;
+  border-radius: 12px;
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+}
+
+.mapa-fachada p {
+  font-weight: 600;
+  color: var(--color-text-white) !important;
+  margin: 0;
+}
+
+.mapa-fachada small {
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+  max-width: 280px;
+}
+
+.btn-carregar-mapa {
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background-color: var(--color-yellow);
+  color: var(--color-blue);
+}
+
+.mapa-iframe {
+  border: 0;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Foco visível em todos os elementos interativos (navegação por teclado) */
+:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-blue);
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   13. PÁGINAS DE TEXTO (Política de Privacidade)
+   ========================================================================== */
+.pagina-texto {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 60px 20px 80px;
+  line-height: 1.7;
+  color: var(--color-text-gray);
+}
+
+.pagina-texto h1 {
+  color: var(--color-blue);
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.pagina-texto h2 {
+  text-align: left;
+  font-size: 1.4rem;
+  margin: 36px 0 12px;
+}
+
+.pagina-texto h3 {
+  color: var(--color-blue);
+  font-size: 1.1rem;
+  margin: 24px 0 8px;
+}
+
+.pagina-texto p,
+.pagina-texto ul {
+  margin-bottom: 14px;
+}
+
+.pagina-texto ul {
+  padding-left: 24px;
+}
+
+.pagina-texto a:not(.btn-hero) {
+  color: var(--color-blue);
+  font-weight: 600;
+}
+
+.pagina-texto-data {
+  font-size: 0.9rem;
+  color: var(--color-text-gray-light);
+}
+
+.pagina-texto .btn-hero {
+  margin-top: 24px;
+  animation: none;
+}
