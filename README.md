@@ -34,7 +34,7 @@ A empresa não possuía uma presença digital otimizada para mecanismos de busca
 
 ### **Infraestrutura & Deploy**
 
-🚀 **Netlify:** Hospedagem e deploy contínuo a partir da branch `main`.
+🚀 **Cloudflare Workers:** Hospedagem dos arquivos estáticos e deploy contínuo a partir da branch `main`; um Worker pequeno faz o login do painel.
 🛡️ **Headers de segurança (`_headers`):** Content-Security-Policy, proteção contra clickjacking, HSTS e cache.
 📡 **DNS & Domínio Próprio:** Configuração de apontamentos de domínio personalizado (`.com.br`).
 🐙 **Git & GitHub:** Versionamento de código e controle de alterações.
@@ -85,7 +85,10 @@ Lighthouse (perfil celular, servidor local), antes e depois da auditoria de deze
 ├── index.html        Página principal
 ├── privacidade.html  Política de Privacidade (LGPD)
 ├── 404.html          Página de erro (caminhos absolutos)
-├── _headers          Headers HTTP do Netlify (segurança e cache)
+├── _headers          Headers HTTP (segurança e cache), aplicados pela Cloudflare
+├── wrangler.jsonc    Configuração do Cloudflare Workers
+├── .assetsignore     Arquivos do repositório que não são publicados
+├── src/worker.js     Login do painel (OAuth do GitHub) em /oauth/*
 ├── css/style.css     Estilos da landing, organizados por seção numerada
 ├── js/slider.js      Sliders, formulário, cookies, mapa e eventos
 ├── fonts/            Poppins, Manrope e Space Grotesk (woff2) + licenças OFL
@@ -107,7 +110,8 @@ python3 -m http.server 8000
 
 e abra `http://localhost:8000`.
 
-> Os headers de `_headers` só são aplicados pelo Netlify, não pelo servidor local.
+> Os headers de `_headers` só são aplicados pela Cloudflare. Para simular o ambiente
+> completo (headers, URLs sem `.html`, 404 e o Worker), use `npx wrangler dev`.
 
 ## Painel da vitrine
 
@@ -115,20 +119,24 @@ Os produtos da página `principal/produtos.html` vêm de `principal/dados/vitrin
 Esse arquivo é editado pelo painel em **`/admin/`** ([Decap CMS](https://decapcms.org), MIT):
 
 - Entra quem tem permissão de escrita neste repositório no GitHub.
-- Cada **Publicar** vira um commit na `main` e o Netlify publica em cerca de 1 minuto.
+- Cada **Publicar** vira um commit na `main` e a Cloudflare publica em cerca de 1 minuto.
 - Fotos enviadas vão para `imagens/produtos/` e são reduzidas no próprio navegador
   (1280 px, WebP, sem metadados de GPS/câmera) antes de subir.
 - A vitrine escreve todo texto via `textContent`: nada digitado no painel vira HTML.
 
-Configuração: `admin/config.yml`. O login usa o provedor OAuth do GitHub cadastrado no
-Netlify (*Site configuration → Access & security → OAuth*).
+Configuração: `admin/config.yml`. O login usa um OAuth App do GitHub: o `src/worker.js`
+recebe o retorno do GitHub em `/oauth/callback` e entrega o token ao painel. O Client ID
+fica em `wrangler.jsonc`; o Client Secret é cadastrado na Cloudflare como secret
+`GITHUB_CLIENT_SECRET` e nunca vai para o repositório.
 
 Para testar o painel localmente sem login, adicione `local_backend: true` ao
 `admin/config.yml` (não publique essa linha) e rode `npx decap-server` na pasta do projeto.
 
 ## Deploy
 
-Todo push na branch `main` é publicado automaticamente pelo Netlify. Para desfazer uma publicação, use **Deploys → (versão anterior) → Publish deploy** no painel do Netlify.
+Todo push na branch `main` é publicado automaticamente pela Cloudflare (Workers Builds). Para desfazer uma publicação, use **Deployments → (versão anterior) → Rollback** no painel da Cloudflare.
+
+As mudanças são agrupadas antes de ir para a `main`, para publicar menos vezes.
 
 ---
 
@@ -139,7 +147,7 @@ Durante esse projeto aprendi na prática:
 - Estruturação semântica em HTML, CSS e JS
 - SEO Local
 - Schema.org
-- Deploy com Netlify
+- Deploy com Netlify e migração para Cloudflare Workers
 - Versionamento com Git
 - Configuração do Google Analytics
 - Google Search Console

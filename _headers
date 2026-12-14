@@ -1,11 +1,12 @@
-# Headers HTTP aplicados pelo Netlify (https://docs.netlify.com/routing/headers/)
+# Headers HTTP dos arquivos do site (Cloudflare: https://developers.cloudflare.com/workers/static-assets/headers/)
 #
-# Atenção: quando duas regras batem no mesmo caminho, o Netlify SOMA os valores
-# do mesmo header. Por isso a CSP não fica em /* : cada tipo de página tem a sua
+# Atenção: quando duas regras batem no mesmo caminho, os valores do mesmo header
+# são SOMADOS. Por isso a CSP não fica em /* : cada tipo de página tem a sua
 # (o painel em /admin precisa de permissões que o site público não deve ter).
 
+# Segurança para todo o site: bloqueia exibição dentro de outro site (clickjacking),
+# adivinhação de tipo de arquivo, e força HTTPS
 /*
-  # Impede que o site seja exibido dentro de outro (clickjacking)
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -32,11 +33,11 @@
 /principal/*
   Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
-# Painel de produtos (Decap CMS): conversa com o GitHub e com o login do Netlify.
+# Painel de produtos (Decap CMS): conversa com a API do GitHub.
 # 'unsafe-inline' em estilos e 'wasm-unsafe-eval' (conversor de fotos para WebP)
 # valem SÓ aqui dentro do painel.
 /admin/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.github.com https://api.netlify.com blob: data:; img-src 'self' data: blob: https://*.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.github.com blob: data:; img-src 'self' data: blob: https://*.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
 

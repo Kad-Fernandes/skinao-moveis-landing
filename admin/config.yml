@@ -2,7 +2,8 @@
 # PAINEL DA VITRINE (Decap CMS) — https://decapcms.org/docs/
 # Acesso: https://skinaomoveis.com.br/admin/
 # Entra quem tem permissão de escrita no repositório do GitHub.
-# Cada "Publicar" vira um commit na main e o Netlify publica em ~1 min.
+# Cada "Publicar" vira um commit na main e a Cloudflare publica em ~1 min.
+# O endereço do login (base_url) é definido em painel.js.
 # ===================================================================
 
 backend:
