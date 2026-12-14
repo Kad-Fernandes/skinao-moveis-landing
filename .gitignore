@@ -1,0 +1,5 @@
+# Estado local do wrangler (simulador da Cloudflare)
+.wrangler/
+# Segredos locais do Worker — nunca versionar
+.dev.vars
+node_modules/
