@@ -1228,7 +1228,7 @@ body.lightbox-open {
 }
 
 /* ANIMAÇÃO REVEAL */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
@@ -1399,7 +1399,11 @@ body.lightbox-open {
 }
 
 .about-manifesto-copy h2 em {
-  color: var(--yellow-2);
+  /* Marca-texto amarelo: mantém a cor da marca com contraste legível */
+  color: var(--navy);
+  background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .about-manifesto-copy p {
@@ -2354,6 +2358,21 @@ body.lightbox-open {
   outline: 3px solid var(--yellow);
   outline-offset: 3px;
   border-radius: 4px;
+  /* Anel azul por fora garante contraste também em fundos claros */
+  box-shadow: 0 0 0 6px var(--navy);
+}
+
+/* Texto só para leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ==================== PÁGINA DE CONTATO ==================== */

@@ -1,4 +1,7 @@
 (() => {
+    // Marca que o JS rodou: sem JS, o conteúdo .reveal aparece normalmente
+    document.documentElement.classList.add('js');
+    const REDUZIR_MOVIMENTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const header     = document.querySelector('.site-header');
     const menuToggle = document.querySelector('.menu-toggle');
     const nav        = document.querySelector('.main-nav');
@@ -48,11 +51,28 @@
             }
         });
 
-        // Fechar com tecla Escape
+        // Fechar com tecla Escape e manter o Tab dentro do menu aberto
         document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && nav.classList.contains('open')) {
+            if (!nav.classList.contains('open')) return;
+            if (e.key === 'Escape') {
                 closeMenu();
                 menuToggle.focus(); // devolve foco para acessibilidade
+                return;
+            }
+            if (e.key === 'Tab') {
+                const focaveis = [menuToggle, ...nav.querySelectorAll('a[href], button')];
+                const primeiro = focaveis[0];
+                const ultimo = focaveis[focaveis.length - 1];
+                if (e.shiftKey && document.activeElement === primeiro) {
+                    e.preventDefault();
+                    ultimo.focus();
+                } else if (!e.shiftKey && document.activeElement === ultimo) {
+                    e.preventDefault();
+                    primeiro.focus();
+                } else if (!focaveis.includes(document.activeElement)) {
+                    e.preventDefault();
+                    primeiro.focus();
+                }
             }
         });
     }
@@ -75,7 +95,7 @@
 
     // ── Hero Slideshow (carrossel automático) ─────────────────────
     const slides = document.querySelectorAll('.hero-slide');
-    if (slides.length > 1) {
+    if (slides.length > 1 && !REDUZIR_MOVIMENTO) {
         let current = 0;
         const INTERVAL_MS = 5000; // troca a cada 5 segundos
 
@@ -125,22 +145,40 @@
     const zoomables     = document.querySelectorAll('.zoomable');
  
     if (lightbox && lightboxImg && zoomables.length) {
+        let focoAnterior = null;
+        lightbox.setAttribute('role', 'dialog');
+        lightbox.setAttribute('aria-modal', 'true');
+        lightbox.setAttribute('aria-label', 'Foto ampliada');
+
         const openLightbox = (src, alt) => {
+            focoAnterior = document.activeElement;
             lightboxImg.src = src;
             lightboxImg.alt = alt || '';
             lightbox.classList.add('open');
             lightbox.setAttribute('aria-hidden', 'false');
             document.body.classList.add('lightbox-open');
+            if (lightboxClose) lightboxClose.focus();
         };
  
         const closeLightbox = () => {
             lightbox.classList.remove('open');
             lightbox.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('lightbox-open');
+            if (focoAnterior) focoAnterior.focus(); // volta para a foto clicada
         };
  
         zoomables.forEach(img => {
+            // Foto acessível pelo teclado: Tab chega nela, Enter/Espaço amplia
+            img.setAttribute('tabindex', '0');
+            img.setAttribute('role', 'button');
+            img.setAttribute('aria-label', `Ampliar foto: ${img.alt}`);
             img.addEventListener('click', () => openLightbox(img.src, img.alt));
+            img.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openLightbox(img.src, img.alt);
+                }
+            });
         });
  
         // Fecha no botão X
@@ -155,8 +193,12 @@
  
         // Fecha com Escape
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-                closeLightbox();
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            // Só existe um controle no lightbox: o Tab fica nele
+            if (e.key === 'Tab' && lightboxClose) {
+                e.preventDefault();
+                lightboxClose.focus();
             }
         });
     }
@@ -276,9 +318,15 @@
         };
 
         const updateStoreStatus = () => {
-            const now = new Date();
-            const day = now.getDay(); // 0 = domingo … 6 = sábado
-            const minutesNow = now.getHours() * 60 + now.getMinutes();
+            // Horário de Bodoquena (America/Campo_Grande), não o do visitante
+            const partes = Object.fromEntries(
+                new Intl.DateTimeFormat('en-US', {
+                    timeZone: 'America/Campo_Grande',
+                    weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
+                }).formatToParts(new Date()).map(p => [p.type, p.value])
+            );
+            const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(partes.weekday); // 0 = domingo … 6 = sábado
+            const minutesNow = Number(partes.hour) * 60 + Number(partes.minute);
 
             const OPEN = 8 * 60;
             const CLOSE_WEEKDAY = 18 * 60;
