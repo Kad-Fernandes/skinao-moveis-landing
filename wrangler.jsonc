@@ -2,9 +2,12 @@
 // O site é estático: os arquivos são servidos direto pela Cloudflare.
 // O Worker (src/worker.js) só roda em /oauth/* — o login do painel /admin.
 {
-  "name": "skinao-moveis",
+  // Precisa ser igual ao nome do Worker no painel da Cloudflare
+  "name": "skinao-moveis-landing",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  // Endereço de teste skinao-moveis-landing.<conta>.workers.dev (desligar após a troca do DNS)
+  "workers_dev": true,
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
