@@ -153,6 +153,12 @@ Apaixonado por criar soluções web, aprender novas tecnologias e transformar id
 
 ---
 
+## Créditos de imagem
+
+- Foto de sala de estar do hero (`carrocel3`): Clay Banks, via [Unsplash](https://unsplash.com/pt-br/fotografias/uma-sala-de-estar-cheia-de-moveis-e-um-espelho-c0JoR_-2x3E) (Licença Unsplash).
+
+---
+
 ## Licença
 
 Este projeto é proprietário. Todos os direitos reservados.
