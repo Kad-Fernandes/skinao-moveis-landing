@@ -3,41 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Página não encontrada | Skinão Móveis</title>
-    <meta name="robots" content="noindex">
-
-    <!-- Caminhos absolutos: esta página é exibida em qualquer endereço inexistente -->
+    <meta name="description" content="A página que você procurou não existe no site da Skinão Móveis.">
+    <!-- Prévia ao compartilhar o link (WhatsApp, Facebook, Instagram, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Skinão Móveis">
+    <meta property="og:title" content="Página não encontrada | Skinão Móveis">
+    <meta property="og:description" content="A página que você procurou não existe no site da Skinão Móveis.">
+    <meta property="og:image" content="https://skinaomoveis.com.br/imagens/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Skinão Móveis: móveis e eletros para o seu lar, em Bodoquena (MS)">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Página não encontrada | Skinão Móveis">
+    <meta name="twitter:description" content="A página que você procurou não existe no site da Skinão Móveis.">
+    <meta name="twitter:image" content="https://skinaomoveis.com.br/imagens/og-image.jpg">
     <link rel="icon" href="/imagens/logos/favicons/favicon.ico" sizes="any">
     <link rel="icon" href="/imagens/logos/favicons/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="icon" href="/imagens/logos/favicons/favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/imagens/logos/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/imagens/logos/favicons/site.webmanifest">
+    <meta name="theme-color" content="#1a2b5e">
+    <title>Página não encontrada | Skinão Móveis</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="/css/institucional.css">
+    <link rel="preload" href="/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/space-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin>
 </head>
-<body>
+<body class="page-internal">
 
-    <header>
-        <a href="/">
-            <img src="/imagens/logos/LOGO.png" alt="Skinão Móveis - voltar ao início" width="410" height="130">
+    <!-- 01. CABEÇALHO -->
+<header class="site-header" id="topo">
+    <div class="container header-inner">
+        <a href="/" class="brand" aria-label="Skinão Móveis - início">
+            <img src="/imagens/logos/LOGO.png" alt="Skinão Móveis">
         </a>
-    </header>
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+            <svg viewBox="0 0 32 32">
+                <path class="line line-top-bottom" d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"></path>
+                <path class="line" d="M7 16 27 16"></path>
+            </svg>
+        </button>
 
-    <main class="pagina-texto pagina-404">
-        <p class="pagina-404-codigo" aria-hidden="true">404</p>
-        <h1>Ops! Esta página não existe.</h1>
-        <p>O endereço pode ter mudado ou estar digitado errado. Mas a gente continua aqui para te atender:</p>
+        <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+            <a class="nav-brand" href="/" tabindex="-1">
+                <img src="/imagens/logos/LOGO.png" alt="Skinão Móveis">
+            </a>
+            <a href="/">Início</a>
+            <a href="/sobre">Sobre Nós</a>
+            <a href="/produtos">Produtos</a>
+            <a href="/depoimentos">Depoimentos</a>
+            <a href="/faq">FAQ</a>
+            <a href="/contato" class="nav-cta">Fale Conosco</a>
+        </nav>
+    </div>
+</header>
 
-        <div class="pagina-404-acoes">
-            <a href="/" class="btn-hero">Ir para o início</a>
-            <a href="https://wa.me/556732682280?text=Ol%C3%A1!%20Gostaria%20de%20receber%20um%20atendimento." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">Falar no WhatsApp</a>
+<main>
+    <section class="contact-intro pagina-404">
+        <div class="container contact-intro-inner">
+            <span class="eyebrow">Erro 404</span>
+            <h1>Ops! Esta página não existe.</h1>
+            <p class="contact-intro-lead">O endereço pode ter mudado ou estar digitado errado. Mas a gente continua aqui para te atender:</p>
+            <div class="contact-card-actions pagina-404-acoes">
+                <a href="/" class="button button-yellow"><span>Ir para o início</span></a>
+                <a href="/produtos" class="button button-ghost"><span>Ver produtos</span></a>
+            </div>
         </div>
-    </main>
+    </section>
+</main>
 
-    <footer>
-        <address>
-            Av. Manoel Rodrigues de Oliveira, 600 - BODOQUENA(MS) 79390-000
-        </address>
-        <p>Segunda a Sexta, das 08h às 18h - Sábados, das 08h às 12h</p>
-    </footer>
+<footer class="site-footer">
+    <h2 class="sr-only">Mapa do site e contato</h2>
+    <div class="container footer-top">
+        <div class="footer-brand">
+            <img src="/imagens/logos/LOGO.png" alt="Skinão Móveis" width="145" loading="lazy">
+            <p>Tradição, proximidade e tudo para deixar sua casa ainda mais sua.</p>
+            <div class="hero-social">
+                <span class="hero-social-label">Siga a Skinão</span>
+                <ul class="social-icons">
+                    <li class="social-icon">
+                        <a class="social-link facebook" href="https://facebook.com/skinaomoveis" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <span class="tooltip">Facebook</span>
+                            <svg viewBox="0 0 320 512" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"></path></svg>
+                        </a>
+                    </li>
+                    <li class="social-icon">
+                        <a class="social-link instagram" href="https://instagram.com/skinaomoveis" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                            <span class="tooltip">Instagram</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"></path></svg>
+                        </a>
+                    </li>
+                    <li class="social-icon">
+                        <a class="social-link whatsapp" href="https://wa.me/556732682280" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                            <span class="tooltip">WhatsApp</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c-.001 1.399.365 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.174-1.1-1.372-.114-.198-.011-.304.088-.403.087-.087.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.127 3.383 2.981.47.205.84.326 1.129.418.475.152.904.13 1.246.08.38-.058 1.171-.48 1.336-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"></path></svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="/sobre">Sobre Nós</a>
+            <a href="/produtos">Produtos</a>
+            <a href="/depoimentos">Depoimentos</a>
+            <a href="/faq">FAQ</a>
+        </div>
+        <div class="footer-column">
+            <h3>Fale com a gente</h3>
+            <a href="/contato">Contato</a>
+            <a href="https://wa.me/556732682280?text=Olá!%20Gostaria%20de%20receber%20um%20atendimento." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <address>
+                <a href="https://www.google.com/maps/search/?api=1&query=Av.+Manoel+Rodrigues+de+Oliveira,+600+Bodoquena+MS" target="_blank" rel="noopener noreferrer">
+                    Av. Manoel Rodrigues de Oliveira, 600<br>Bodoquena - MS, 79390-000 <span class="sr-only">(abre no Google Maps)</span>
+                </a>
+            </address>
+        </div>
+        <div class="footer-column">
+            <h3>Horário</h3>
+            <p>Segunda a sexta<br><strong>08h às 18h</strong></p>
+            <p>Sábado<br><strong>08h às 12h</strong></p>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <p>© <span id="ano"></span> Skinão Móveis. Todos os direitos reservados.</p>
+            <p class="footer-legal">
+                <a href="/privacidade">Política de Privacidade</a>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="link-cookies" id="abrirPreferenciasCookies">Preferências de cookies</button>
+            </p>
+    </div>
+</footer>
 
+<aside class="floating-actions" aria-label="Atalhos">
+    <a href="#topo" class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+    </a>
+    <a href="https://wa.me/556732682280?text=Olá!%20Gostaria%20de%20receber%20um%20atendimento." target="_blank" rel="noopener noreferrer" class="whatsapp-flutuante" aria-label="Falar no WhatsApp">
+        <img src="/imagens/icons/zapzap.png" alt="WhatsApp">
+    </a>
+</aside>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Fechar imagem">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <img src="" alt="" id="lightboxImg">
+</div>
+
+    <!-- Banner de cookies (LGPD): o Google Analytics só carrega após "Aceitar" -->
+    <section class="cookie-banner" id="cookieBanner" aria-label="Aviso de cookies" hidden>
+        <div class="cookie-content">
+            <p>Usamos cookies do Google Analytics para entender como o site é usado e melhorá-lo. Eles só são ativados se você aceitar. <a href="/privacidade">Saiba mais</a>.</p>
+            <div class="cookie-botoes">
+                <button type="button" class="button button-ghost" data-consentimento="denied">Recusar</button>
+                <button type="button" class="button button-yellow" data-consentimento="granted">Aceitar</button>
+            </div>
+        </div>
+    </section>
+
+<script src="/js/institucional.js"></script>
 </body>
 </html>

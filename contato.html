@@ -4,11 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Fale com a Skinão Móveis pelo WhatsApp ou telefone, veja nosso endereço e horário de funcionamento em Bodoquena, MS.">
-    <title>Fale Conosco | Skinão Móveis</title>
+    <link rel="canonical" href="https://skinaomoveis.com.br/contato">
+    <!-- Prévia ao compartilhar o link (WhatsApp, Facebook, Instagram, X) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Skinão Móveis">
+    <meta property="og:title" content="Fale Conosco | Skinão Móveis">
+    <meta property="og:description" content="Fale com a Skinão Móveis pelo WhatsApp ou telefone, veja nosso endereço e horário de funcionamento em Bodoquena, MS.">
+    <meta property="og:url" content="https://skinaomoveis.com.br/contato">
+    <meta property="og:image" content="https://skinaomoveis.com.br/imagens/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Skinão Móveis: móveis e eletros para o seu lar, em Bodoquena (MS)">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fale Conosco | Skinão Móveis">
+    <meta name="twitter:description" content="Fale com a Skinão Móveis pelo WhatsApp ou telefone, veja nosso endereço e horário de funcionamento em Bodoquena, MS.">
+    <meta name="twitter:image" content="https://skinaomoveis.com.br/imagens/og-image.jpg">
     <link rel="icon" href="/imagens/logos/favicons/favicon.ico" sizes="any">
     <link rel="icon" href="/imagens/logos/favicons/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/institucional.css">
-    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="/imagens/logos/favicons/favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/imagens/logos/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/imagens/logos/favicons/site.webmanifest">
+    <meta name="theme-color" content="#1a2b5e">
+    <title>Fale Conosco | Skinão Móveis</title>
+    <link rel="stylesheet" href="/css/institucional.css">
     <link rel="preload" href="/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/space-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -18,7 +37,7 @@
     <!-- 01. CABEÇALHO -->
 <header class="site-header" id="topo">
     <div class="container header-inner">
-        <a href="index.html" class="brand" aria-label="Skinão Móveis - início">
+        <a href="/" class="brand" aria-label="Skinão Móveis - início">
             <img src="/imagens/logos/LOGO.png" alt="Skinão Móveis">
         </a>
         <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
@@ -29,15 +48,15 @@
         </button>
 
         <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
-            <a class="nav-brand" href="index.html" tabindex="-1">
+            <a class="nav-brand" href="/" tabindex="-1">
                 <img src="/imagens/logos/LOGO.png" alt="Skinão Móveis">
             </a>
-            <a href="index.html">Início</a>
-            <a href="sobre.html">Sobre Nós</a>
-            <a href="produtos.html">Produtos</a>
-            <a href="depoimentos.html">Depoimentos</a>
-            <a href="faq.html">FAQ</a>
-            <a href="contato.html" class="nav-cta active" aria-current="page">Fale Conosco</a>
+            <a href="/">Início</a>
+            <a href="/sobre">Sobre Nós</a>
+            <a href="/produtos">Produtos</a>
+            <a href="/depoimentos">Depoimentos</a>
+            <a href="/faq">FAQ</a>
+            <a href="/contato" class="nav-cta active" aria-current="page">Fale Conosco</a>
         </nav>
     </div>
 </header>
@@ -98,6 +117,47 @@
                 </div>
             </div>
 
+        </div>
+    </section>
+
+    <!-- 02b. ORÇAMENTO: monta a mensagem e abre o WhatsApp (nada fica guardado no site) -->
+    <section class="section-sm orcamento" id="orcamento" aria-labelledby="orcamento-titulo">
+        <div class="container orcamento-grid">
+            <div class="orcamento-copy reveal">
+                <span class="eyebrow eyebrow-blue">Orçamento sem compromisso</span>
+                <h2 id="orcamento-titulo">Conte o que você procura.</h2>
+                <p>Preencha em poucos segundos e envie direto para o nosso WhatsApp. A gente responde com preço, disponibilidade e as melhores condições.</p>
+            </div>
+            <div class="orcamento-container reveal">
+                <form action="#" class="orcamento-form" id="formOrcamento">
+                    <div class="form-grupo">
+                        <label for="nome">Seu nome</label>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" autocomplete="name" minlength="2" maxlength="100" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="interesse">O que você procura?</label>
+                        <select id="interesse" name="interesse" required>
+                            <option value="" disabled selected>Selecione uma opção</option>
+                            <option value="sala">Sala de Estar</option>
+                            <option value="cozinha">Cozinha</option>
+                            <option value="quarto">Quarto</option>
+                            <option value="eletrodomesticos">Eletrodomésticos</option>
+                            <option value="eletronicos">Eletrônicos</option>
+                            <option value="bicicletas">Bicicletas & E-Bikes</option>
+                            <option value="outro">Outro / Geral</option>
+                        </select>
+                    </div>
+                    <div class="form-grupo">
+                        <label for="mensagem">Mensagem <span class="form-opcional">(opcional)</span></label>
+                        <textarea id="mensagem" name="mensagem" rows="4" maxlength="1000" placeholder="Ex.: guarda-roupa de casal, até R$ 2.000, entrega em fazenda…"></textarea>
+                    </div>
+                    <button type="submit" class="button button-yellow orcamento-enviar"><span>Enviar pelo WhatsApp</span></button>
+                    <p class="form-aviso">
+                        Seus dados não ficam guardados no site: a mensagem vai direto para o nosso WhatsApp.
+                        Saiba mais na <a href="/privacidade">Política de Privacidade</a>.
+                    </p>
+                </form>
+            </div>
         </div>
     </section>
 
@@ -174,14 +234,14 @@
         </div>
         <div class="footer-column">
             <h3>Explore</h3>
-            <a href="sobre.html">Sobre Nós</a>
-            <a href="produtos.html">Produtos</a>
-            <a href="depoimentos.html">Depoimentos</a>
-            <a href="faq.html">FAQ</a>
+            <a href="/sobre">Sobre Nós</a>
+            <a href="/produtos">Produtos</a>
+            <a href="/depoimentos">Depoimentos</a>
+            <a href="/faq">FAQ</a>
         </div>
         <div class="footer-column">
             <h3>Fale com a gente</h3>
-            <a href="contato.html">Contato</a>
+            <a href="/contato">Contato</a>
             <a href="https://wa.me/556732682280?text=Olá!%20Gostaria%20de%20receber%20um%20atendimento." target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <address>
                 <a href="https://www.google.com/maps/search/?api=1&query=Av.+Manoel+Rodrigues+de+Oliveira,+600+Bodoquena+MS" target="_blank" rel="noopener noreferrer">
@@ -198,7 +258,7 @@
     <div class="container footer-bottom">
         <p>© <span id="ano"></span> Skinão Móveis. Todos os direitos reservados.</p>
             <p class="footer-legal">
-                <a href="/privacidade.html">Política de Privacidade</a>
+                <a href="/privacidade">Política de Privacidade</a>
                 <span aria-hidden="true">·</span>
                 <button type="button" class="link-cookies" id="abrirPreferenciasCookies">Preferências de cookies</button>
             </p>
@@ -224,7 +284,7 @@
     <!-- Banner de cookies (LGPD): o Google Analytics só carrega após "Aceitar" -->
     <section class="cookie-banner" id="cookieBanner" aria-label="Aviso de cookies" hidden>
         <div class="cookie-content">
-            <p>Usamos cookies do Google Analytics para entender como o site é usado e melhorá-lo. Eles só são ativados se você aceitar. <a href="/privacidade.html">Saiba mais</a>.</p>
+            <p>Usamos cookies do Google Analytics para entender como o site é usado e melhorá-lo. Eles só são ativados se você aceitar. <a href="/privacidade">Saiba mais</a>.</p>
             <div class="cookie-botoes">
                 <button type="button" class="button button-ghost" data-consentimento="denied">Recusar</button>
                 <button type="button" class="button button-yellow" data-consentimento="granted">Aceitar</button>
@@ -232,6 +292,6 @@
         </div>
     </section>
 
-<script src="js/institucional.js"></script>
+<script src="/js/institucional.js"></script>
 </body>
 </html>

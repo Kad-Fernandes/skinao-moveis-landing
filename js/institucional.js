@@ -376,4 +376,54 @@
         // Reavalia a cada minuto
         setInterval(updateStoreStatus, 60000);
     }
+    // ── Formulário de orçamento (página de Contato) ───────────────
+    // Nenhum dado é guardado no site: o formulário só monta a mensagem e
+    // abre o WhatsApp da loja. O telefone do cliente chega pelo próprio WhatsApp.
+    const formOrcamento = document.getElementById('formOrcamento');
+    if (formOrcamento) {
+        formOrcamento.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!formOrcamento.reportValidity()) return;
+
+            const nome = formOrcamento.querySelector('#nome').value.trim();
+            const select = formOrcamento.querySelector('#interesse');
+            const interesse = select.options[select.selectedIndex].text;
+            const mensagem = formOrcamento.querySelector('#mensagem').value.trim();
+
+            const texto = `Olá! Meu nome é *${nome}*.\n` +
+                          `Interesse: *${interesse}*` +
+                          (mensagem ? `\nMensagem: ${mensagem}` : '');
+            const url = `https://wa.me/556732682280?text=${encodeURIComponent(texto)}`;
+
+            // Abre o WhatsApp no mesmo instante do clique: navegadores (principalmente
+            // o Safari do iPhone) bloqueiam janelas abertas depois de uma espera.
+            const janela = window.open(url, '_blank');
+            if (janela) janela.opener = null;
+
+            registrarEvento('generate_lead', { origem: 'formulario', interesse: select.value });
+
+            // Troca o formulário por uma confirmação com o link de reserva
+            const caixa = document.createElement('div');
+            caixa.className = 'orcamento-confirmacao';
+            caixa.setAttribute('role', 'status');
+            const titulo = document.createElement('h3');
+            titulo.textContent = janela ? 'Quase lá! Finalize no WhatsApp' : 'Falta só um passo!';
+            const p = document.createElement('p');
+            p.textContent = janela
+                ? 'Abrimos o WhatsApp com a sua mensagem pronta. É só tocar em enviar. Se ele não abriu, use o botão abaixo.'
+                : 'Toque no botão abaixo para enviar sua mensagem pelo WhatsApp.';
+            const link = document.createElement('a');
+            link.href = url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'button button-yellow';
+            const span = document.createElement('span');
+            span.textContent = 'Abrir o WhatsApp';
+            link.appendChild(span);
+            caixa.append(titulo, p, link);
+            formOrcamento.replaceWith(caixa);
+            titulo.setAttribute('tabindex', '-1');
+            titulo.focus();
+        });
+    }
 })();

@@ -1,6 +1,6 @@
 // ===================================================================
 // VITRINE DE PRODUTOS
-// Lê principal/dados/vitrine.json (editado pelo painel em /admin) e
+// Lê dados/vitrine.json (editado pelo painel em /admin) e
 // monta os filtros e os cards. Todo texto entra via textContent, então
 // nada do que for digitado no painel é interpretado como HTML.
 // ===================================================================
@@ -120,7 +120,7 @@
         aplicar(decodeURIComponent(location.hash.slice(1)) || TODOS, false);
     };
 
-    fetch('/principal/dados/vitrine.json', { cache: 'no-cache' })
+    fetch('/dados/vitrine.json', { cache: 'no-cache' })
         .then(r => {
             if (!r.ok) throw new Error(`HTTP ${r.status}`);
             return r.json();

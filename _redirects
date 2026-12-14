@@ -1,0 +1,11 @@
+# Endereços antigos do site institucional (fase de construção em /principal)
+/principal                   /             301
+/principal/                  /             301
+/principal/index.html        /             301
+/principal/sobre.html        /sobre        301
+/principal/produtos.html     /produtos     301
+/principal/depoimentos.html  /depoimentos  301
+/principal/faq.html          /faq          301
+/principal/contato.html      /contato      301
+/principal/dados/*           /dados/:splat 301
+/principal/*                 /:splat       301

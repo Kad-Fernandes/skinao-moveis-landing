@@ -2,10 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://skinaomoveis.com.br/</loc>
-    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://skinaomoveis.com.br/sobre</loc>
+  </url>
+  <url>
+    <loc>https://skinaomoveis.com.br/produtos</loc>
+  </url>
+  <url>
+    <loc>https://skinaomoveis.com.br/depoimentos</loc>
+  </url>
+  <url>
+    <loc>https://skinaomoveis.com.br/faq</loc>
+  </url>
+  <url>
+    <loc>https://skinaomoveis.com.br/contato</loc>
   </url>
   <url>
     <loc>https://skinaomoveis.com.br/privacidade</loc>
-    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>

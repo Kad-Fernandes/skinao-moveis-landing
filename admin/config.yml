@@ -17,7 +17,7 @@ backend:
 
 locale: pt
 site_url: https://skinaomoveis.com.br
-display_url: https://skinaomoveis.com.br/principal/produtos.html
+display_url: https://skinaomoveis.com.br/produtos
 logo_url: /imagens/logos/LOGO.png
 
 # Fotos enviadas pelo painel
@@ -43,7 +43,7 @@ collections:
     files:
       - name: produtos
         label: Produtos e categorias
-        file: principal/dados/vitrine.json
+        file: dados/vitrine.json
         format: json
         fields:
           - name: produtos

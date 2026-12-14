@@ -1,48 +1,26 @@
 # Headers HTTP dos arquivos do site (Cloudflare: https://developers.cloudflare.com/workers/static-assets/headers/)
-#
-# Atenção: quando duas regras batem no mesmo caminho, os valores do mesmo header
-# são SOMADOS. Por isso a CSP não fica em /* : cada tipo de página tem a sua
-# (o painel em /admin precisa de permissões que o site público não deve ter).
 
-# Segurança para todo o site: bloqueia exibição dentro de outro site (clickjacking),
-# adivinhação de tipo de arquivo, e força HTTPS
+# Todo o site: segurança básica e a política de conteúdo (CSP), que só deixa carregar
+# o que o site usa (Google Analytics após consentimento e o mapa do Google)
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains
 
-# Política de conteúdo das páginas do site: só carrega o que o site realmente usa
-# (Google Analytics após consentimento e o mapa do Google)
-/
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
-
-/index.html
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
-
-/privacidade
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
-
-/privacidade.html
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
-
-/404.html
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
-
-/principal/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self'; font-src 'self'; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
-
-# Painel de produtos (Decap CMS): conversa com a API do GitHub.
+# Painel de produtos (Decap CMS): troca a CSP do site pela dele ("!" remove a anterior).
 # 'unsafe-inline' em estilos e 'wasm-unsafe-eval' (conversor de fotos para WebP)
 # valem SÓ aqui dentro do painel.
 /admin/*
+  ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.github.com blob: data:; img-src 'self' data: blob: https://*.githubusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-cache
 
 # Dados da vitrine: sempre a versão mais recente salva pelo painel
-/principal/dados/*
+/dados/*
   Cache-Control: no-cache
 
 # Imagens e fontes mudam pouco: o navegador pode guardá-las por 30 dias
@@ -51,7 +29,3 @@
 
 /fonts/*
   Cache-Control: public, max-age=2592000
-
-# Site institucional em construção: fora dos buscadores
-/principal/*
-  X-Robots-Tag: noindex, nofollow

@@ -319,7 +319,8 @@ h2 em {
 }
 
 .hero--compact .hero-content {
-  padding: 150px 0 78px;
+  padding-top: 150px;
+  padding-bottom: 78px;
 }
 
 .hero h1 {
@@ -920,7 +921,8 @@ h2 em {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1.25fr 0.8fr;
   gap: 50px;
-  padding: 75px 0 60px;
+  padding-top: 75px;
+  padding-bottom: 60px;
 }
 .footer-brand img {
   width: 145px;
@@ -965,7 +967,8 @@ h2 em {
 
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 20px 0 25px;
+  padding-top: 20px;
+  padding-bottom: 25px;
   display: flex;
   justify-content: space-between;
   gap: 20px;
@@ -1611,6 +1614,10 @@ body.lightbox-open {
   color: rgba(255, 255, 255, 0.58);
 }
 
+.about-voice:nth-child(4) footer {
+  color: rgba(26, 43, 94, 0.78);
+}
+
 /* CRESCIMENTO */
 .about-growth {
   padding: 126px 0;
@@ -1767,7 +1774,11 @@ body.lightbox-open {
 }
 
 .about-mission h2 span {
-  color: var(--white);
+  /* destaque com "marca-texto" branco: o branco direto no amarelo ficava ilegível */
+  color: var(--navy);
+  background: linear-gradient(transparent 66%, var(--white) 66%, var(--white) 88%, transparent 88%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .about-mission p {
@@ -1839,7 +1850,7 @@ body.lightbox-open {
 
 .about-future-action p {
   margin-bottom: 20px;
-  color: rgba(255, 255, 255, 0.46);
+  color: rgba(255, 255, 255, 0.62);
   font-size: 0.8rem;
 }
 
@@ -1914,7 +1925,8 @@ body.lightbox-open {
   }
 
   .hero--compact .hero-content {
-    padding: 125px 0 54px;
+    padding-top: 125px;
+    padding-bottom: 54px;
   }
 
   .hero--compact h1 {
@@ -2925,4 +2937,147 @@ body.lightbox-open {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ==================== TEXTO LEGAL (PRIVACIDADE) ==================== */
+.texto-legal {
+  max-width: 780px;
+}
+.texto-legal h2 {
+  margin: 44px 0 14px;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+.texto-legal h3 {
+  margin: 28px 0 10px;
+  font-size: 1.1rem;
+  color: var(--navy);
+}
+.texto-legal p,
+.texto-legal li {
+  color: var(--ink);
+  line-height: 1.7;
+}
+.texto-legal ul {
+  padding-left: 22px;
+}
+.texto-legal a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==================== PÁGINA 404 ==================== */
+.pagina-404 {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+.pagina-404-acoes {
+  margin-top: 30px;
+}
+.pagina-404-acoes .button-yellow {
+  margin-top: 0;
+}
+
+/* ==================== FORMULÁRIO DE ORÇAMENTO (CONTATO) ==================== */
+.orcamento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: start;
+}
+.orcamento-copy h2 {
+  margin: 14px 0 12px;
+}
+.orcamento-copy p {
+  color: var(--muted);
+  max-width: 440px;
+}
+.orcamento-container {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 34px 32px;
+}
+.orcamento-form {
+  display: grid;
+  gap: 18px;
+}
+.form-grupo {
+  display: grid;
+  gap: 8px;
+}
+.form-grupo label {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 0.95rem;
+}
+.form-opcional {
+  font-weight: 500;
+  color: var(--muted);
+}
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 16px;
+  min-height: 48px;
+  width: 100%;
+}
+.form-grupo textarea {
+  resize: vertical;
+}
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+  border-color: var(--navy);
+  background: var(--white);
+}
+.orcamento-enviar.button-yellow,
+.orcamento-confirmacao .button-yellow {
+  margin-top: 4px;
+  justify-self: start;
+}
+.form-aviso {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.form-aviso a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+}
+.orcamento-confirmacao h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+}
+.orcamento-confirmacao p {
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+@media (max-width: 860px) {
+  .orcamento-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .orcamento-container {
+    padding: 26px 22px;
+  }
+}
+.cta-secundario {
+  margin-top: 22px;
+}
+.cta-secundario a {
+  color: white;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

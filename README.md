@@ -1,6 +1,6 @@
-# Skinão Móveis — Website & Landing Page Institucional
+# Skinão Móveis — Site Institucional
 
-> Landing page desenvolvida para uma empresa real de móveis e eletrodomésticos com foco em presença digital, SEO local e geração de contatos via WhatsApp.
+> Site institucional desenvolvido para uma empresa real de móveis e eletrodomésticos com foco em presença digital, SEO local e geração de contatos via WhatsApp.
 
 🔗 **Acesse o projeto ao vivo:** [skinaomoveis.com.br](https://skinaomoveis.com.br)
 
@@ -20,7 +20,7 @@ Este projeto foi idealizado e desenvolvido do zero para conectar a **Skinão Mó
 
 ## O Desafio
 
-A empresa não possuía uma presença digital otimizada para mecanismos de busca. O objetivo foi desenvolver uma landing page moderna, responsiva e preparada para o SEO local, facilitando o contato dos clientes e aumentando a visibilidade da loja na região.
+A empresa não possuía uma presença digital otimizada para mecanismos de busca. O objetivo foi desenvolver um site moderno, responsiva e preparada para o SEO local, facilitando o contato dos clientes e aumentando a visibilidade da loja na região.
 
 ---
 
@@ -29,8 +29,8 @@ A empresa não possuía uma presença digital otimizada para mecanismos de busca
 ### **Front-End & Interface**
 
 🌐 **HTML5:** Estruturação semântica e acessível (WCAG 2.2 AA verificado com axe-core).
-🎨 **CSS3:** Estilização responsiva, sem frameworks; fonte Poppins hospedada no próprio site.
-⚙️ **JavaScript (vanilla):** Sliders, formulário, consentimento de cookies e eventos de conversão, sem dependências externas.
+🎨 **CSS3:** Estilização responsiva, sem frameworks; fontes Manrope e Space Grotesk hospedadas no próprio site.
+⚙️ **JavaScript (vanilla):** Menu, hero, vitrine, formulário de orçamento, consentimento de cookies e eventos de conversão, sem dependências externas.
 
 ### **Infraestrutura & Deploy**
 
@@ -81,23 +81,31 @@ Lighthouse (perfil celular, servidor local), antes e depois da auditoria de deze
 ## Estrutura do projeto
 
 ```
-/                     Landing page (site no ar)
-├── index.html        Página principal
+/                     Site institucional (URLs limpas: /sobre, /contato...)
+├── index.html        Início
+├── sobre.html, produtos.html, depoimentos.html, faq.html
+├── contato.html      Contato, mapa e formulário de orçamento (WhatsApp)
 ├── privacidade.html  Política de Privacidade (LGPD)
 ├── 404.html          Página de erro (caminhos absolutos)
 ├── _headers          Headers HTTP (segurança e cache), aplicados pela Cloudflare
+├── _redirects        Redirecionamentos 301 (antigo /principal/*)
 ├── wrangler.jsonc    Configuração do Cloudflare Workers
 ├── .assetsignore     Arquivos do repositório que não são publicados
 ├── src/worker.js     Login do painel (OAuth do GitHub) em /oauth/*
-├── css/style.css     Estilos da landing, organizados por seção numerada
-├── js/slider.js      Sliders, formulário, cookies, mapa e eventos
-├── fonts/            Poppins, Manrope e Space Grotesk (woff2) + licenças OFL
+├── css/institucional.css   Estilos do site
+├── js/institucional.js     Menu, hero, cookies (LGPD), formulário e eventos do GA4
+├── js/vitrine.js           Monta a vitrine a partir de dados/vitrine.json
+├── dados/vitrine.json      Produtos e categorias (editados pelo painel)
+├── fonts/            Manrope e Space Grotesk (woff2) + licenças OFL
 ├── imagens/          Fotos, ícones, logos e og-image.jpg
 ├── robots.txt / sitemap.xml
-├── admin/            Painel da vitrine (Decap CMS hospedado em admin/vendor/)
-└── principal/        Site institucional em construção (noindex), que
-                      substituirá a landing no futuro
-    └── dados/vitrine.json   Produtos e categorias (editados pelo painel)
+└── admin/            Painel da vitrine (Decap CMS hospedado em admin/vendor/)
+```
+
+> A antiga landing page (uma página só) está preservada no histórico do Git,
+> no commit `87f1842`.
+
+```
 ```
 
 ## Como rodar localmente
@@ -115,7 +123,7 @@ e abra `http://localhost:8000`.
 
 ## Painel da vitrine
 
-Os produtos da página `principal/produtos.html` vêm de `principal/dados/vitrine.json`.
+Os produtos da página `/produtos` vêm de `dados/vitrine.json`.
 Esse arquivo é editado pelo painel em **`/admin/`** ([Decap CMS](https://decapcms.org), MIT):
 
 - Entra quem tem permissão de escrita neste repositório no GitHub.
@@ -174,7 +182,7 @@ Apaixonado por criar soluções web, aprender novas tecnologias e transformar id
 - [x] Formulário de orçamento integrado ao WhatsApp
 - [x] Otimizar imagens e pontuação no Google Lighthouse
 - [x] Adequação à LGPD (consentimento de cookies e Política de Privacidade)
-- [ ] Concluir o site institucional (`/principal`) e migrá-lo para a raiz
+- [x] Site institucional completo no lugar da landing
 - [x] Vitrine de produtos por ambiente com painel de edição (`/admin`)
 - [ ] Evoluir futuramente para um e-commerce
 
