@@ -55,6 +55,8 @@ function configurarFormularioOrcamento() {
         const janela = window.open(url, '_blank');
         if (janela) janela.opener = null;
 
+        registrarEvento('generate_lead', { origem: 'formulario', interesse: select.value });
+
         mostrarConfirmacao(url, Boolean(janela));
     });
 }
@@ -244,6 +246,35 @@ function avisarBannerBloqueado(linkPreferencias) {
         'Enquanto isso, o Google Analytics continua desativado para você.';
 }
 
+// 4.1 Eventos de conversão (só existem para quem aceitou os cookies)
+// No Google Analytics: Relatórios > Engajamento > Eventos.
+function registrarEvento(nome, parametros) {
+    if (window.gaCarregado && typeof window.gtag === 'function') {
+        window.gtag('event', nome, parametros);
+    }
+}
+
+// De onde veio o clique: seção da página, botão flutuante ou rodapé
+function origemDoClique(elemento) {
+    if (elemento.closest('.whatsapp-flutuante')) return 'botao_flutuante';
+    if (elemento.closest('footer')) return 'rodape';
+    const secao = elemento.closest('section[id]');
+    return secao ? secao.id : 'outro';
+}
+
+function configurarEventosDeConversao() {
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        const origem = origemDoClique(link);
+
+        if (href.includes('wa.me/')) registrarEvento('clique_whatsapp', { origem });
+        else if (href.startsWith('tel:')) registrarEvento('clique_telefone', { origem });
+        else if (href.includes('maps.app.goo.gl') || href.includes('google.com/maps')) registrarEvento('clique_rota', { origem });
+    });
+}
+
 /* ==========================================================================
    5. MAPA SOB DEMANDA
    ========================================================================== */
@@ -287,4 +318,5 @@ document.addEventListener('DOMContentLoaded', () => {
     configurarPausaMarcas();
     configurarConsentimentoCookies();
     configurarMapaSobDemanda();
+    configurarEventosDeConversao();
 });
