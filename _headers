@@ -1,0 +1,20 @@
+# Headers HTTP aplicados pelo Netlify (https://docs.netlify.com/routing/headers/)
+
+/*
+  # Política de conteúdo: só carrega o que o site realmente usa
+  # (Google Analytics após consentimento, Google Fonts e o mapa do Google)
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  # Impede que o site seja exibido dentro de outro (clickjacking)
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# Imagens mudam pouco: o navegador pode guardá-las por 30 dias
+/imagens/*
+  Cache-Control: public, max-age=2592000
+
+# Site institucional em construção: fora dos buscadores
+/principal/*
+  X-Robots-Tag: noindex, nofollow
