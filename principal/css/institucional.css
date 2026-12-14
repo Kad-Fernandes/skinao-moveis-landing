@@ -2874,3 +2874,55 @@ body.lightbox-open {
     flex-shrink: 0;
   }
 }
+
+/* ==================== PÁGINA DEPOIMENTOS ==================== */
+.depoimentos-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+.depoimento-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px 28px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--yellow);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(15, 29, 67, 0.05);
+}
+.depoimento-card blockquote {
+  margin: 0;
+}
+.depoimento-card blockquote p {
+  margin: 0;
+  color: var(--navy);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.depoimento-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.depoimento-card figcaption strong {
+  color: var(--ink);
+}
+.depoimento-card figcaption span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.depoimentos-google {
+  margin-top: 32px;
+  text-align: center;
+}
+.depoimentos-google a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
