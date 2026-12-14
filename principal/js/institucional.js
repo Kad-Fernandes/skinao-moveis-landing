@@ -280,7 +280,7 @@
         if (!link) return;
         const href = link.getAttribute('href');
         const origem = `${location.pathname.split('/').pop() || 'index'}:${origemDoClique(link)}`;
-        if (href.includes('wa.me/')) registrarEvento('clique_whatsapp', { origem });
+        if (href.includes('wa.me/')) registrarEvento('clique_whatsapp', link.dataset.produto ? { origem, produto: link.dataset.produto } : { origem });
         else if (href.startsWith('tel:')) registrarEvento('clique_telefone', { origem });
         else if (href.includes('google.com/maps') || href.includes('maps.app.goo.gl')) registrarEvento('clique_rota', { origem });
     });

@@ -91,8 +91,10 @@ Lighthouse (perfil celular, servidor local), antes e depois da auditoria de deze
 ├── fonts/            Poppins, Manrope e Space Grotesk (woff2) + licenças OFL
 ├── imagens/          Fotos, ícones, logos e og-image.jpg
 ├── robots.txt / sitemap.xml
+├── admin/            Painel da vitrine (Decap CMS hospedado em admin/vendor/)
 └── principal/        Site institucional em construção (noindex), que
                       substituirá a landing no futuro
+    └── dados/vitrine.json   Produtos e categorias (editados pelo painel)
 ```
 
 ## Como rodar localmente
@@ -106,6 +108,23 @@ python3 -m http.server 8000
 e abra `http://localhost:8000`.
 
 > Os headers de `_headers` só são aplicados pelo Netlify, não pelo servidor local.
+
+## Painel da vitrine
+
+Os produtos da página `principal/produtos.html` vêm de `principal/dados/vitrine.json`.
+Esse arquivo é editado pelo painel em **`/admin/`** ([Decap CMS](https://decapcms.org), MIT):
+
+- Entra quem tem permissão de escrita neste repositório no GitHub.
+- Cada **Publicar** vira um commit na `main` e o Netlify publica em cerca de 1 minuto.
+- Fotos enviadas vão para `imagens/produtos/` e são reduzidas no próprio navegador
+  (1280 px, WebP, sem metadados de GPS/câmera) antes de subir.
+- A vitrine escreve todo texto via `textContent`: nada digitado no painel vira HTML.
+
+Configuração: `admin/config.yml`. O login usa o provedor OAuth do GitHub cadastrado no
+Netlify (*Site configuration → Access & security → OAuth*).
+
+Para testar o painel localmente sem login, adicione `local_backend: true` ao
+`admin/config.yml` (não publique essa linha) e rode `npx decap-server` na pasta do projeto.
 
 ## Deploy
 
@@ -148,7 +167,7 @@ Apaixonado por criar soluções web, aprender novas tecnologias e transformar id
 - [x] Otimizar imagens e pontuação no Google Lighthouse
 - [x] Adequação à LGPD (consentimento de cookies e Política de Privacidade)
 - [ ] Concluir o site institucional (`/principal`) e migrá-lo para a raiz
-- [ ] Catálogo de produtos por ambiente
+- [x] Vitrine de produtos por ambiente com painel de edição (`/admin`)
 - [ ] Evoluir futuramente para um e-commerce
 
 ---

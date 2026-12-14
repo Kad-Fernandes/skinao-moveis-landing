@@ -1,0 +1,84 @@
+# ===================================================================
+# PAINEL DA VITRINE (Decap CMS) — https://decapcms.org/docs/
+# Acesso: https://skinaomoveis.com.br/admin/
+# Entra quem tem permissão de escrita no repositório do GitHub.
+# Cada "Publicar" vira um commit na main e o Netlify publica em ~1 min.
+# ===================================================================
+
+backend:
+  name: github
+  repo: Kad-Fernandes/skinao-moveis-landing
+  branch: main
+  commit_messages:
+    update: "painel: atualiza a vitrine"
+    uploadMedia: "painel: envia foto {{path}}"
+    deleteMedia: "painel: remove foto {{path}}"
+
+locale: pt
+site_url: https://skinaomoveis.com.br
+display_url: https://skinaomoveis.com.br/principal/produtos.html
+logo_url: /imagens/logos/LOGO.png
+
+# Fotos enviadas pelo painel
+media_folder: imagens/produtos
+public_folder: /imagens/produtos
+
+# Foto do celular é reduzida no próprio navegador antes de subir:
+# 1280 px de largura, WebP, qualidade 80, sem dados de GPS/câmera.
+media_processing:
+  enabled: true
+  width: 1280
+  quality: 80
+  strip_metadata: true
+  format:
+    enabled: true
+    default: webp
+
+collections:
+  - name: vitrine
+    label: Vitrine
+    editor:
+      preview: false
+    files:
+      - name: produtos
+        label: Produtos e categorias
+        file: principal/dados/vitrine.json
+        format: json
+        fields:
+          - name: produtos
+            label: Produtos
+            label_singular: produto
+            widget: list
+            summary: "{{fields.nome}}"
+            collapsed: true
+            add_to_top: true
+            fields:
+              - { name: nome, label: "Nome do produto", widget: string }
+              - name: categoria
+                label: Categoria
+                widget: select
+                options:
+                  - { label: Sala de Estar, value: sala }
+                  - { label: Cozinhas, value: cozinha }
+                  - { label: Quartos, value: quarto }
+                  - { label: Eletrodomésticos, value: eletrodomesticos }
+                  - { label: Eletrônicos, value: eletronicos }
+                  - { label: Bicicletas & E-Bikes, value: bicicletas }
+              - { name: foto, label: Foto, widget: image, choose_url: false, hint: "Pode mandar a foto direto do celular: o painel reduz o tamanho sozinho." }
+              - { name: descricao, label: "Descrição curta", widget: text, required: false }
+              - { name: destaque, label: "Destaque (aparece primeiro e ganha selo)", widget: boolean, default: false }
+              - { name: ativo, label: Mostrar no site, widget: boolean, default: true, hint: "Desligue para esconder sem apagar." }
+          - name: categorias
+            label: Textos das categorias
+            label_singular: categoria
+            widget: list
+            summary: "{{fields.nome}}"
+            collapsed: true
+            allow_add: false
+            allow_remove: false
+            allow_reorder: true
+            fields:
+              - { name: id, label: Código, widget: hidden }
+              - { name: nome, label: Nome, widget: string }
+              - { name: chamada, label: "Chamada (texto pequeno acima do nome)", widget: string, required: false }
+              - { name: descricao, label: Descrição, widget: text, required: false }
