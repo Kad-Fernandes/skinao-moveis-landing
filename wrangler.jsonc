@@ -8,6 +8,11 @@
   "compatibility_date": "2026-12-01",
   // Endereço de teste skinao-moveis-landing.<conta>.workers.dev (desligar após a troca do DNS)
   "workers_dev": true,
+  // Domínios do site (a Cloudflare cria o DNS e o certificado sozinha)
+  "routes": [
+    { "pattern": "skinaomoveis.com.br", "custom_domain": true },
+    { "pattern": "www.skinaomoveis.com.br", "custom_domain": true }
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
