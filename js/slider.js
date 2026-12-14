@@ -1,3 +1,6 @@
+// Respeita a configuração do sistema "reduzir movimento" (acessibilidade)
+const REDUZIR_MOVIMENTO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ==========================================================================
    1. SLIDESHOW AUTOMÁTICO (Hero)
    ========================================================================== */
@@ -8,7 +11,7 @@ function iniciarTodosOsSliders() {
 
     sliders.forEach(container => {
         const slides = container.querySelectorAll('.slide');
-        if (slides.length <= 1) return; // Só 1 foto, não precisa girar
+        if (slides.length <= 1 || REDUZIR_MOVIMENTO) return; // não gira
 
         let slideAtual = 0;
 
@@ -114,8 +117,12 @@ function configurarPeekingAmbientes() {
             timerCard = setInterval(proximoSlide, 6000);
         }
 
-        // 3.2 Inicia a rotação automática
-        iniciarTimer();
+        // 3.2 Inicia a rotação automática (pausa enquanto o mouse está no card)
+        if (!REDUZIR_MOVIMENTO) {
+            iniciarTimer();
+            card.addEventListener('mouseenter', () => clearInterval(timerCard));
+            card.addEventListener('mouseleave', iniciarTimer);
+        }
 
         // 3.3 Clique manual no leque
         slides.forEach((slide) => {
@@ -127,7 +134,7 @@ function configurarPeekingAmbientes() {
 
                 // Avança o slide e reinicia o tempo de 6s para não trocar logo em seguida
                 proximoSlide();
-                iniciarTimer();
+                if (!REDUZIR_MOVIMENTO) iniciarTimer();
             });
         });
     });
@@ -144,6 +151,19 @@ function aplicarPapeis(slides, indiceAtual) {
         } else if (indice === indiceProximo) {
             slide.classList.add('next');
         }
+    });
+}
+
+// 3.5 Botão para pausar/retomar o carrossel de logos dos parceiros
+function configurarPausaMarcas() {
+    const botao = document.getElementById('pausarMarcas');
+    const trilho = document.querySelector('.marcas-track');
+    if (!botao || !trilho) return;
+
+    botao.addEventListener('click', () => {
+        const pausado = trilho.classList.toggle('pausado');
+        botao.setAttribute('aria-pressed', String(pausado));
+        botao.textContent = pausado ? 'Retomar animação' : 'Pausar animação';
     });
 }
 
@@ -264,6 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
     iniciarTodosOsSliders();
     configurarFormularioOrcamento();
     configurarPeekingAmbientes();
+    configurarPausaMarcas();
     configurarConsentimentoCookies();
     configurarMapaSobDemanda();
 });

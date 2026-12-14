@@ -20,7 +20,7 @@
   /* Cores de Texto */
   --color-text-dark: #000000;
   --color-text-gray: #555555;
-  --color-text-gray-light: #777777;
+  --color-text-gray-light: #666666; /* 5,4:1 sobre o fundo creme */
   --color-text-light: #e0e6ed;
   --color-text-white: #ffffff;
 
@@ -35,6 +35,9 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+html {
   scroll-behavior: smooth; /* Rolagem suave ao clicar nos links do menu */
 }
 
@@ -113,16 +116,29 @@ nav ul li a:hover {
 
 /* 1.2 Responsividade */
 @media (max-width: 768px) {
+  /* No celular o cabeçalho deixa de ser fixo: ocupava ~25% da tela.
+     O botão flutuante do WhatsApp continua sempre à mão. */
   header {
+    position: static;
     flex-direction: column;
-    gap: 15px;
-    padding: 20px;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  header img {
+    height: 48px;
   }
 
   nav ul {
-    gap: 15px;
+    gap: 6px 16px;
     flex-wrap: wrap;
     justify-content: center;
+  }
+
+  nav ul li a {
+    display: inline-block;
+    padding: 6px 2px; /* área de toque maior */
+    font-size: 0.95rem;
   }
 }
 
@@ -215,7 +231,7 @@ nav ul li a:hover {
   box-shadow: 0 4px 15px rgba(255, 208, 0, 0.4);
   transition: all 0.3s ease;
   display: inline-block;
-  animation: pulsarBotao 2.5s infinite;
+  animation: pulsarBotao 2.5s 4;
 }
 
 .btn-hero:hover {
@@ -265,7 +281,7 @@ nav ul li a:hover {
   min-width: 220px; /* Garante tamanho mínimo no mobile */
 }
 
-.beneficio-item h4 {
+.beneficio-item .beneficio-titulo {
   color: var(--color-blue);
   font-size: 1rem;
   font-weight: 700;
@@ -275,6 +291,12 @@ nav ul li a:hover {
   color: var(--color-text-gray-light);
   font-size: 0.85rem;
   margin: 0;
+}
+
+.beneficio-item p.beneficio-titulo {
+  color: var(--color-blue);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
 /* 3.2 Ícones */
@@ -551,7 +573,7 @@ nav ul li a:hover {
   border-left: 5px solid var(--color-yellow);
 }
 
-.faq-item h4 {
+.faq-item h3 {
   color: var(--color-blue);
   font-size: 1.1rem;
   font-weight: 700;
@@ -724,7 +746,7 @@ nav ul li a:hover {
   background-color: var(--color-whatsapp);
   color: var(--color-text-white);
   box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-  animation: pulsarBotao 3.5s infinite;
+  animation: pulsarBotao 3.5s 4;
 }
 
 .btn-whatsapp:hover {
@@ -825,7 +847,7 @@ footer p {
   justify-content: center;
   z-index: 9999;
   box-shadow: 0 4px 15px rgba(60, 102, 6, 0.5);
-  animation: pulsarBotao 3.5s infinite; /* Reaproveita a animação da seção 8.3 */
+  animation: pulsarBotao 3.5s 4; /* Reaproveita a animação da seção 8.3 */
   transition: transform 0.3s ease;
 }
 
@@ -1084,4 +1106,54 @@ footer p {
   margin: 8px auto 0;
   font-size: 0.85rem;
   color: var(--color-yellow);
+}
+
+/* ==========================================================================
+   14. MOVIMENTO (pausar carrossel e respeitar "reduzir movimento")
+   ========================================================================== */
+.marcas-track.pausado {
+  animation-play-state: paused;
+}
+
+#marcas {
+  text-align: center;
+}
+
+.btn-pausar-marcas {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  color: var(--color-text-gray);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px;
+}
+
+/* Quem pediu ao sistema para reduzir movimento não vê animações automáticas */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Logos viram uma grade estática; esconde as cópias usadas no loop */
+  .marcas-track {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px 40px;
+  }
+
+  .marcas-track img[aria-hidden="true"],
+  .btn-pausar-marcas {
+    display: none;
+  }
 }
