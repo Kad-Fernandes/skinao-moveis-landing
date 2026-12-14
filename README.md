@@ -28,50 +28,88 @@ A empresa não possuía uma presença digital otimizada para mecanismos de busca
 
 ### **Front-End & Interface**
 
-🌐 **HTML5:** Estruturação semântica e acessível.
-🎨 **CSS3:** Estilização moderna, responsiva e otimizada para múltiplos dispositivos.
-⚙️ **JavaScript:** Interatividade e dinamismo na interface.
-
-### **Back-End & Banco de Dados**
-
-⚡ **Supabase:** Backend-as-a-Service para persistência de dados.
-🐘 **PostgreSQL:** Banco de dados relacional para armazenamento dos leads e solicitações de orçamento.
-🔐 **RLS (Row Level Security):** Políticas de segurança para acesso granular às tabelas do banco.
+🌐 **HTML5:** Estruturação semântica e acessível (WCAG 2.2 AA verificado com axe-core).
+🎨 **CSS3:** Estilização responsiva, sem frameworks; fonte Poppins hospedada no próprio site.
+⚙️ **JavaScript (vanilla):** Sliders, formulário, consentimento de cookies e eventos de conversão, sem dependências externas.
 
 ### **Infraestrutura & Deploy**
 
-🚀 **Netlify:** Hospedagem e deploy contínuo integrado ao repositório.
+🚀 **Netlify:** Hospedagem e deploy contínuo a partir da branch `main`.
+🛡️ **Headers de segurança (`_headers`):** Content-Security-Policy, proteção contra clickjacking, HSTS e cache.
 📡 **DNS & Domínio Próprio:** Configuração de apontamentos de domínio personalizado (`.com.br`).
 🐙 **Git & GitHub:** Versionamento de código e controle de alterações.
 
-### **SEO Técnico & Analytics (Otimização)**
+### **SEO Técnico, Analytics & Privacidade**
 
-📍 **Schema.org (JSON-LD):** Marcação de dados estruturados para _Local Business / Furniture Store_.
-🔎 **Google Search Console:** Validação de indexação, envio de `sitemap.xml` e `robots.txt`.
-📊 **Google Analytics 4 (GA4):** Monitoramento de tráfego, origem de acessos e métricas em tempo real.
+📍 **Schema.org (JSON-LD):** Dados estruturados de _FurnitureStore_ (endereço, horário, coordenadas, pagamento).
+🔗 **Open Graph:** Imagem de prévia 1200×630 para compartilhamento no WhatsApp e redes sociais.
+🔎 **Google Search Console:** Indexação, `sitemap.xml` e `robots.txt`.
+📊 **Google Analytics 4:** Carregado **somente após consentimento** (LGPD), com eventos de conversão.
 
 ---
 
 ## Funcionalidades
 
-✅ Hero animado
-✅ Slider
-✅ Layout responsivo
+✅ Hero com slideshow responsivo (imagens em vários tamanhos)
+✅ Galeria de ambientes em "leque"
+✅ Carrossel de parceiros com botão de pausa
 ✅ FAQ
-✅ WhatsApp
-✅ Google Maps
-✅ SEO
-✅ Captura e persistência de Leads no Supabase
+✅ Formulário de orçamento que monta a mensagem e abre o WhatsApp (nenhum dado é guardado no site)
+✅ Banner de cookies com Aceitar/Recusar e Política de Privacidade
+✅ Mapa do Google carregado sob demanda
+✅ Eventos de conversão no GA4 (`clique_whatsapp`, `clique_telefone`, `clique_rota`, `generate_lead`)
+✅ Página 404 personalizada
+✅ Respeito à opção "reduzir movimento" do sistema
 
 ---
 
-## Principais Destaques do Código
+## Qualidade medida
 
-- 📱 **100% Responsivo:** Layout adaptável para smartphones, tablets e desktops.
-- ⚡ **Performance:** Carregamento rápido e código limpo.
-- 📍 **SEO Local Otimizado:** Marcações específicas para relevância em buscas regionais.
-- 🟢 **Rastreamento em Tempo Real:** Tag `gtag.js` integrada para análise de conversão.
-- 🗄️ **Captura Inteligente de Leads:** As solicitações de orçamento são enviadas simultaneamente para o WhatsApp do vendedor e salvas em banco de dados relacional para gestão de contatos.
+Lighthouse (perfil celular, servidor local), antes e depois da auditoria de dezembro/2026:
+
+| Métrica | Antes | Depois |
+|---|---|---|
+| Performance | 81 | 88–93 |
+| Acessibilidade | 94 | 100 |
+| Boas práticas | 93 | 96 |
+| SEO | 100 | 100 |
+| CLS | 0,045 | 0,012 |
+| Peso total | 1.552 KB | 1.275 KB |
+
+---
+
+## Estrutura do projeto
+
+```
+/                     Landing page (site no ar)
+├── index.html        Página principal
+├── privacidade.html  Política de Privacidade (LGPD)
+├── 404.html          Página de erro (caminhos absolutos)
+├── _headers          Headers HTTP do Netlify (segurança e cache)
+├── css/style.css     Estilos da landing, organizados por seção numerada
+├── js/slider.js      Sliders, formulário, cookies, mapa e eventos
+├── fonts/            Poppins (woff2) + licença OFL
+├── imagens/          Fotos, ícones, logos e og-image.jpg
+├── robots.txt / sitemap.xml
+└── principal/        Site institucional em construção (noindex), que
+                      substituirá a landing no futuro
+```
+
+## Como rodar localmente
+
+Não há build nem dependências. Na pasta do projeto:
+
+```bash
+python3 -m http.server 8000
+```
+
+e abra `http://localhost:8000`.
+
+> Os headers de `_headers` só são aplicados pelo Netlify, não pelo servidor local.
+
+## Deploy
+
+Todo push na branch `main` é publicado automaticamente pelo Netlify. Para desfazer uma publicação, use **Deploys → (versão anterior) → Publish deploy** no painel do Netlify.
 
 ---
 
@@ -106,9 +144,11 @@ Apaixonado por criar soluções web, aprender novas tecnologias e transformar id
 
 ## Próximos passos
 
-- [x] Implementar banco de dados para salvamento e gestão dos leads
-- [ ] Criar um painel administrativo
-- [ ] Otimizar imagens e pontuação no Google Lighthouse
+- [x] Formulário de orçamento integrado ao WhatsApp
+- [x] Otimizar imagens e pontuação no Google Lighthouse
+- [x] Adequação à LGPD (consentimento de cookies e Política de Privacidade)
+- [ ] Concluir o site institucional (`/principal`) e migrá-lo para a raiz
+- [ ] Catálogo de produtos por ambiente
 - [ ] Evoluir futuramente para um e-commerce
 
 ---
