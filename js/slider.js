@@ -199,9 +199,29 @@ function configurarConsentimentoCookies() {
     if (linkPreferencias) {
         linkPreferencias.addEventListener('click', () => {
             banner.hidden = false;
+
+            // Bloqueadores (Brave, uBlock, AdBlock…) escondem avisos de cookies.
+            // Nesse caso, explica ao visitante em vez de parecer que o link quebrou.
+            if (banner.offsetHeight === 0) {
+                avisarBannerBloqueado(linkPreferencias);
+                return;
+            }
             banner.querySelector('[data-consentimento]').focus();
         });
     }
+}
+
+function avisarBannerBloqueado(linkPreferencias) {
+    let aviso = document.getElementById('avisoCookiesBloqueado');
+    if (!aviso) {
+        aviso = document.createElement('span');
+        aviso.id = 'avisoCookiesBloqueado';
+        aviso.className = 'aviso-bloqueado';
+        aviso.setAttribute('role', 'status');
+        linkPreferencias.closest('p').after(aviso);
+    }
+    aviso.textContent = 'Seu navegador está bloqueando o aviso de cookies. ' +
+        'Enquanto isso, o Google Analytics continua desativado para você.';
 }
 
 /* ==========================================================================

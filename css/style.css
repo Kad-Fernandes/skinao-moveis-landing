@@ -1076,3 +1076,12 @@ footer p {
   margin-top: 24px;
   animation: none;
 }
+
+/* Mensagem exibida quando um bloqueador esconde o banner de cookies */
+.aviso-bloqueado {
+  display: block;
+  max-width: 420px;
+  margin: 8px auto 0;
+  font-size: 0.85rem;
+  color: var(--color-yellow);
+}
