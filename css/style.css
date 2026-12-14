@@ -1084,7 +1084,7 @@ footer p {
   padding-left: 24px;
 }
 
-.pagina-texto a:not(.btn-hero) {
+.pagina-texto a:not(.btn-hero):not(.btn-whatsapp) {
   color: var(--color-blue);
   font-weight: 600;
 }
@@ -1156,4 +1156,36 @@ footer p {
   .btn-pausar-marcas {
     display: none;
   }
+}
+
+/* ==========================================================================
+   15. PÁGINA 404
+   ========================================================================== */
+.pagina-404 {
+  text-align: center;
+  min-height: 60vh;
+}
+
+.pagina-404-codigo {
+  font-size: 6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-gold-text);
+  margin-bottom: 8px;
+}
+
+.pagina-404-acoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.pagina-404-acoes a {
+  text-decoration: none;
+  padding: 15px 28px;
+  border-radius: 50px;
+  font-weight: 700;
+  animation: none;
 }
