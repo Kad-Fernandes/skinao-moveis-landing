@@ -10,6 +10,7 @@
   --color-blue-rgb: 26, 43, 94;
   --color-yellow: #ffd000;
   --color-yellow-light: #ffe047;
+  --color-gold-text: #8a6d00; /* Dourado legível sobre fundo branco (4,9:1) */
 
   /* Cores de Fundo */
   --color-bg: #f5f5f7;
@@ -24,8 +25,8 @@
   --color-text-white: #ffffff;
 
   /* Cores de Ação (WhatsApp) */
-  --color-whatsapp: #25d366;
-  --color-whatsapp-dark: #20ba59;
+  --color-whatsapp: #1a7f37; /* Verde escuro: texto branco legível (5,1:1) */
+  --color-whatsapp-dark: #156b2e;
   --color-whatsapp-floating: #29a71b;
 }
 
@@ -103,7 +104,11 @@ nav ul li a {
 }
 
 nav ul li a:hover {
-  color: var(--color-yellow); /* Efeito hover com o amarelão da loja */
+  /* Sublinhado amarelo: o amarelo como texto ficaria ilegível no fundo claro */
+  text-decoration: underline;
+  text-decoration-color: var(--color-yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
 }
 
 /* 1.2 Responsividade */
@@ -406,7 +411,7 @@ nav ul li a:hover {
 }
 
 .premium-texto span {
-  color: var(--color-yellow-light);
+  color: var(--color-gold-text);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 2px;
