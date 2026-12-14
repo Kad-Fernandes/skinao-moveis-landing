@@ -88,7 +88,7 @@ Lighthouse (perfil celular, servidor local), antes e depois da auditoria de deze
 ├── _headers          Headers HTTP do Netlify (segurança e cache)
 ├── css/style.css     Estilos da landing, organizados por seção numerada
 ├── js/slider.js      Sliders, formulário, cookies, mapa e eventos
-├── fonts/            Poppins (woff2) + licença OFL
+├── fonts/            Poppins, Manrope e Space Grotesk (woff2) + licenças OFL
 ├── imagens/          Fotos, ícones, logos e og-image.jpg
 ├── robots.txt / sitemap.xml
 └── principal/        Site institucional em construção (noindex), que

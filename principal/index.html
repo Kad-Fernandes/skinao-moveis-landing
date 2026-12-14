@@ -33,15 +33,12 @@
     <meta name="twitter:image"       content="https://skinaomoveis.com.br/imagens/logos/LOGO.png">
 
     <!-- ── Favicons ───────────────────────────────────────────── -->
-    <link rel="icon" href="../imagens/logos/favicons/favicon.ico" sizes="any">
-    <link rel="icon" href="../imagens/logos/favicons/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../imagens/logos/favicons/apple-touch-icon.png">
-    <link rel="manifest" href="../imagens/logos/favicons/site.webmanifest">
-
-    <!-- ── Google Fonts (preconnect + import) ─────────────────── -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+    <link rel="icon" href="/imagens/logos/favicons/favicon.ico" sizes="any">
+    <link rel="icon" href="/imagens/logos/favicons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/imagens/logos/favicons/apple-touch-icon.png">
+    <link rel="manifest" href="/imagens/logos/favicons/site.webmanifest">
+    <link rel="preload" href="/fonts/manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/space-grotesk-variable.woff2" as="font" type="font/woff2" crossorigin>
     <!-- ── CSS Unificado ──────────────────────────────────────── -->
     <link rel="stylesheet" href="css/institucional.css">
 
@@ -109,7 +106,7 @@
     <header class="site-header" id="topo">
         <div class="container header-inner">
             <a class="brand" href="index.html" aria-label="Skinão Móveis - início">
-                <img src="../imagens/logos/LOGO.png" alt="Skinão Móveis" width="145" height="auto">
+                <img src="/imagens/logos/LOGO.png" alt="Skinão Móveis" width="145" height="auto">
             </a>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">
                 <svg viewBox="0 0 32 32">
@@ -119,7 +116,7 @@
             </button>
             <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
                 <div class="nav-brand">
-                    <img src="../imagens/logos/LOGO.png" alt="Skinão Móveis" width="130" height="auto">
+                    <img src="/imagens/logos/LOGO.png" alt="Skinão Móveis" width="130" height="auto">
                 </div>
                 <a class="active" href="index.html">Início</a>
                 <a href="sobre.html" aria-label="Sobre Nós">Sobre Nós</a>               
@@ -135,9 +132,9 @@
         <!-- ==================== HERO BANNER (CARROSSEL) ==================== -->
         <section class="hero" aria-labelledby="hero-title">
             <div class="hero-media" aria-hidden="true" id="hero-slideshow">
-                <img src="../imagens/Carrocel/carrocel1.jpg" alt="Ambiente decorado Skinão Móveis" class="hero-slide active" loading="eager">
-                <img src="../imagens/Carrocel/carrocel2.jpg" alt="Sala de estar Skinão Móveis" class="hero-slide" loading="lazy">
-                <img src="../imagens/Carrocel/carrocel3.jpg" alt="Quarto Skinão Móveis" class="hero-slide" loading="lazy">
+                <img src="/imagens/Carrocel/carrocel1.jpg" alt="Ambiente decorado Skinão Móveis" class="hero-slide active" loading="eager">
+                <img src="/imagens/Carrocel/carrocel2.jpg" alt="Sala de estar Skinão Móveis" class="hero-slide" loading="lazy">
+                <img src="/imagens/Carrocel/carrocel3.jpg" alt="Quarto Skinão Móveis" class="hero-slide" loading="lazy">
             </div>
             <div class="hero-overlay"></div>
             <div class="container hero-content">
@@ -184,7 +181,7 @@
                 </div>
                 <div class="intro-image reveal">
                     <div class="store-photo-placeholder">
-                        <img src="../imagens/sobre/skinao2024.jfif" alt="Loja Skinão Móveis atualmente" class="about-growth-photo zoomable" loading="lazy">
+                        <img src="/imagens/sobre/skinao2024.jfif" alt="Loja Skinão Móveis atualmente" class="about-growth-photo zoomable" loading="lazy">
                         <div class="card-shade"></div>
                     </div>
                 </div>
@@ -247,17 +244,17 @@
                 </div>
                 <div class="products-grid">
                     <a class="product-card product-card-large reveal" href="produtos.html">
-                        <img src="../imagens/ambientes/sala1.jpg" alt="Sala de estar" loading="lazy" width="760" height="490">
+                        <img src="/imagens/ambientes/sala1.jpg" alt="Sala de estar" loading="lazy" width="760" height="490">
                         <div class="card-shade"></div>
                         <div class="product-card-content"><span>01</span><h3>Sala de estar</h3><b>Explorar ambiente →</b></div>
                     </a>
                     <a class="product-card reveal" href="produtos.html">
-                        <img src="../imagens/ambientes/quarto1.jpg" alt="Quarto e colchões" loading="lazy" width="530" height="237">
+                        <img src="/imagens/ambientes/quarto1.jpg" alt="Quarto e colchões" loading="lazy" width="530" height="237">
                         <div class="card-shade"></div>
                         <div class="product-card-content"><span>02</span><h3>Quarto</h3><b>Explorar ambiente →</b></div>
                     </a>
                     <a class="product-card reveal" href="produtos.html">
-                        <img src="../imagens/ambientes/cozinha1.jpg" alt="Cozinha e armários" loading="lazy" width="530" height="237">
+                        <img src="/imagens/ambientes/cozinha1.jpg" alt="Cozinha e armários" loading="lazy" width="530" height="237">
                         <div class="card-shade"></div>
                         <div class="product-card-content"><span>03</span><h3>Cozinha</h3><b>Explorar ambiente →</b></div>
                     </a>
@@ -278,14 +275,14 @@
             <div class="container">
                 <div class="section-heading section-heading--compact reveal"><span class="eyebrow eyebrow-blue">Parceiros</span><h2>Marcas que fazem parte da nossa loja.</h2></div>
                 <div class="brands-track" aria-label="Marcas parceiras">
-                    <div class="brand-item"><img src="../imagens/logos/parceiros/samsung.png" alt="Samsung" loading="lazy"></div>
-                    <div class="brand-item"><img src="../imagens/logos/parceiros/philco.png" alt="Philco" loading="lazy"></div>
-                    <div class="brand-item"><img src="../imagens/logos/parceiros/mondial.png" alt="Mondial" loading="lazy"></div>
-                    <div class="brand-item"><img src="../imagens/logos/parceiros/henn.png" alt="Henn" loading="lazy"></div>
-                    <div class="brand-item"><img src="../imagens/logos/parceiros/jbl.png" alt="JBL" loading="lazy"></div>
-                    <div class="brand-item"><img src="../imagens/logos/parceiros/apple.png" alt="Apple" loading="lazy"></div>
-                    <div class="brand-item"><img src="../imagens/logos/parceiros/elgin.png" alt="Elgin" loading="lazy"></div>
-                    <div class="brand-item"><img src="../imagens/logos/parceiros/cavazotto.png" alt="Cavazotto" loading="lazy"></div>
+                    <div class="brand-item"><img src="/imagens/logos/parceiros/samsung.png" alt="Samsung" loading="lazy"></div>
+                    <div class="brand-item"><img src="/imagens/logos/parceiros/philco.png" alt="Philco" loading="lazy"></div>
+                    <div class="brand-item"><img src="/imagens/logos/parceiros/mondial.png" alt="Mondial" loading="lazy"></div>
+                    <div class="brand-item"><img src="/imagens/logos/parceiros/henn.png" alt="Henn" loading="lazy"></div>
+                    <div class="brand-item"><img src="/imagens/logos/parceiros/jbl.png" alt="JBL" loading="lazy"></div>
+                    <div class="brand-item"><img src="/imagens/logos/parceiros/apple.png" alt="Apple" loading="lazy"></div>
+                    <div class="brand-item"><img src="/imagens/logos/parceiros/elgin.png" alt="Elgin" loading="lazy"></div>
+                    <div class="brand-item"><img src="/imagens/logos/parceiros/cavazotto.png" alt="Cavazotto" loading="lazy"></div>
                 </div>
             </div>
         </section>
@@ -333,7 +330,7 @@
     <footer class="site-footer">
         <div class="container footer-top">
             <div class="footer-brand">
-                <img src="../imagens/logos/LOGO.png" alt="Skinão Móveis" width="145" loading="lazy">
+                <img src="/imagens/logos/LOGO.png" alt="Skinão Móveis" width="145" loading="lazy">
                 <p>Tradição, proximidade e tudo para deixar sua casa ainda mais sua.</p>
                     <div class="hero-social">
                         <span class="hero-social-label">Siga a Skinão</span>
@@ -393,7 +390,7 @@
             <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
         </a>
         <a href="https://wa.me/556732682280?text=Olá!%20Gostaria%20de%20receber%20um%20atendimento." target="_blank" rel="noopener noreferrer" class="whatsapp-flutuante" aria-label="Falar no WhatsApp">
-            <img src="../imagens/icons/zapzap.png" alt="WhatsApp" width="50" height="50">
+            <img src="/imagens/icons/zapzap.png" alt="WhatsApp" width="50" height="50">
         </a>
     </div>
 

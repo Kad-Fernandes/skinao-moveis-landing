@@ -1,3 +1,22 @@
+/* ==================== FONTES ====================
+   Hospedadas no próprio site (sem Google Fonts): mais rápido, mais privado
+   e compatível com a política de segurança (CSP). Licenças em /fonts/OFL-*.txt
+   Fontes variáveis: um arquivo cobre todos os pesos. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/manrope-variable.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-variable.woff2") format("woff2");
+}
+
 :root {
   /* Cores Principais */
   --navy: #1a2b5e;
@@ -2551,3 +2570,11 @@ body.lightbox-open {
     min-height: 320px;
   }
 }
+
+
+/* ==================== PÁGINAS "EM BREVE" ==================== */
+.placeholder-hero { min-height: 100svh; display: flex; align-items: center; justify-content: center; background: var(--navy); color: white; text-align: center; padding: 40px 24px; }
+.placeholder-inner { max-width: 540px; }
+.placeholder-inner h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 20px 0 16px; color: white; }
+.placeholder-inner p { color: rgba(255, 255, 255, 0.65); margin-bottom: 32px; }
+.placeholder-tag { display: inline-block; background: var(--yellow); color: var(--navy); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px; }
