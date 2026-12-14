@@ -834,23 +834,8 @@ footer p {
 }
 
 /* ==========================================================================
-   11. FORMULÁRIO — ESTADOS E PROTEÇÃO
+   11. FORMULÁRIO — CONFIRMAÇÃO
    ========================================================================== */
-/* Campo-isca anti-robô: fora da tela, mas ainda presente no HTML */
-.campo-isca {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.btn-enviar:disabled {
-  opacity: 0.7;
-  cursor: wait;
-  transform: none;
-}
-
 /* Mensagem exibida depois do envio */
 .orcamento-confirmacao {
   text-align: center;
