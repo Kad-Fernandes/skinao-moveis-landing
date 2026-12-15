@@ -1,198 +1,269 @@
-# Skinão Móveis — Site Institucional
+# Skinão Móveis | Site Institucional
 
-> Site institucional desenvolvido para uma empresa real de móveis e eletrodomésticos com foco em presença digital, SEO local e geração de contatos via WhatsApp.
+> Site de uma loja real de móveis e eletrodomésticos em Bodoquena (MS), feito do zero para colocar a empresa no Google, mostrar os produtos e transformar visitas em conversas no WhatsApp.
 
-🔗 **Acesse o projeto ao vivo:** [skinaomoveis.com.br](https://skinaomoveis.com.br)
+🔗 **No ar:** [skinaomoveis.com.br](https://skinaomoveis.com.br)
 
----
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)
+![Decap CMS](https://img.shields.io/badge/Decap-CMS-ff0082)
+![Lighthouse](https://img.shields.io/badge/Lighthouse-98%2B-0cce6b?logo=lighthouse&logoColor=white)
 
-## Project
-
-![Preview do projeto](assets/preview.png)
-
----
-
-## Sobre o Projeto
-
-Este projeto foi idealizado e desenvolvido do zero para conectar a **Skinão Móveis** aos seus clientes digitais em Bodoquena e região. A aplicação prioriza alta performance, navegação intuitiva, interface responsiva para dispositivos móveis e integração total com as ferramentas de ecossistema do Google.
+![Prévia do site no computador e no celular](assets/preview.jpg)
 
 ---
 
-## O Desafio
+## Sumário
 
-A empresa não possuía uma presença digital otimizada para mecanismos de busca. O objetivo foi desenvolver um site moderno, responsiva e preparada para o SEO local, facilitando o contato dos clientes e aumentando a visibilidade da loja na região.
-
----
-
-## Tecnologias e Ferramentas Utilizadas
-
-### **Front-End & Interface**
-
-🌐 **HTML5:** Estruturação semântica e acessível (WCAG 2.2 AA verificado com axe-core).
-🎨 **CSS3:** Estilização responsiva, sem frameworks; fontes Manrope e Space Grotesk hospedadas no próprio site.
-⚙️ **JavaScript (vanilla):** Menu, hero, vitrine, formulário de orçamento, consentimento de cookies e eventos de conversão, sem dependências externas.
-
-### **Infraestrutura & Deploy**
-
-🚀 **Cloudflare Workers:** Hospedagem dos arquivos estáticos e deploy contínuo a partir da branch `main`; um Worker pequeno faz o login do painel.
-🛡️ **Headers de segurança (`_headers`):** Content-Security-Policy, proteção contra clickjacking, HSTS e cache.
-📡 **DNS & Domínio Próprio:** Configuração de apontamentos de domínio personalizado (`.com.br`).
-🐙 **Git & GitHub:** Versionamento de código e controle de alterações.
-
-### **SEO Técnico, Analytics & Privacidade**
-
-📍 **Schema.org (JSON-LD):** Dados estruturados de _FurnitureStore_ (endereço, horário, coordenadas, pagamento).
-🔗 **Open Graph:** Imagem de prévia 1200×630 para compartilhamento no WhatsApp e redes sociais.
-🔎 **Google Search Console:** Indexação, `sitemap.xml` e `robots.txt`.
-📊 **Google Analytics 4:** Carregado **somente após consentimento** (LGPD), com eventos de conversão.
+- [O desafio](#o-desafio)
+- [O que o site entrega](#o-que-o-site-entrega)
+- [Painel da vitrine](#painel-da-vitrine)
+- [Arquitetura](#arquitetura)
+- [Qualidade medida](#qualidade-medida)
+- [Tecnologias](#tecnologias)
+- [Estrutura do projeto](#estrutura-do-projeto)
+- [Como rodar localmente](#como-rodar-localmente)
+- [Deploy](#deploy)
+- [Linha do tempo](#linha-do-tempo)
+- [O que aprendi](#o-que-aprendi)
+- [Autor](#autor)
 
 ---
 
-## Funcionalidades
+## O desafio
 
-✅ Hero com slideshow responsivo (imagens em vários tamanhos)
-✅ Galeria de ambientes em "leque"
-✅ Carrossel de parceiros com botão de pausa
-✅ FAQ
-✅ Formulário de orçamento que monta a mensagem e abre o WhatsApp (nenhum dado é guardado no site)
-✅ Banner de cookies com Aceitar/Recusar e Política de Privacidade
-✅ Mapa do Google carregado sob demanda
-✅ Eventos de conversão no GA4 (`clique_whatsapp`, `clique_telefone`, `clique_rota`, `generate_lead`)
-✅ Página 404 personalizada
-✅ Respeito à opção "reduzir movimento" do sistema
+A Skinão Móveis atende Bodoquena e região há anos, mas não tinha presença digital: quem procurava a loja no Google não encontrava um site, e não havia um jeito simples de ver os produtos antes de ir até lá.
+
+O objetivo foi criar um site **rápido, acessível e bem posicionado nas buscas locais**. Ele precisava levar o cliente direto para o WhatsApp da loja e deixar a própria equipe atualizar os produtos **sem depender de programador**.
+
+---
+
+## O que o site entrega
+
+### Páginas
+
+| Página | Destaques |
+|---|---|
+| **Início** | Hero com slideshow responsivo, diferenciais, destaques por ambiente, marcas parceiras e depoimento real |
+| **Sobre Nós** | História, missão, valores e a voz da equipe |
+| **Produtos** | Vitrine com filtro por ambiente, alimentada pelo painel; cada card abre o WhatsApp já citando o produto |
+| **Depoimentos** | Avaliações reais de clientes no Google |
+| **FAQ** | Perguntas frequentes em acordeão acessível |
+| **Contato** | Endereço, horários, mapa sob demanda e **formulário de orçamento** |
+| **Privacidade** | Política de Privacidade (LGPD) |
+| **404** | Página de erro com caminhos de volta |
+
+### Recursos
+
+- 💬 **Formulário de orçamento:** monta a mensagem e abre o WhatsApp da loja. Nenhum dado fica guardado no site.
+- 🛋️ **Vitrine com 6 ambientes:** Sala de Estar, Cozinhas, Quartos, Eletrodomésticos, Eletrônicos, e Bicicletas & E-Bikes.
+- 🍪 **Consentimento de cookies (LGPD):** o Google Analytics só carrega depois de o visitante aceitar.
+- 🗺️ **Mapa do Google sob demanda:** carrega só quando o visitante pede, o que é mais rápido e mais privado.
+- 📊 **Eventos de conversão no GA4:**
+  - `clique_whatsapp` (com o produto de origem)
+  - `generate_lead`
+  - `clique_telefone`
+  - `clique_rota`
+- ♿ **Acessibilidade:** menu por teclado, foco visível, textos alternativos, contraste AA e respeito ao "reduzir movimento" do sistema.
+- 🔀 **Endereços limpos** (`/sobre`, `/contato`), com redirecionamento 301 dos endereços antigos.
+
+---
+
+## Painel da vitrine
+
+Os produtos ficam em `dados/vitrine.json`, que é editado por um painel em **[`/admin`](https://skinaomoveis.com.br/admin/)** feito com [Decap CMS](https://decapcms.org) (MIT). O painel é hospedado no próprio site, sem serviços pagos.
+
+- 🔐 **Acesso:** só entra quem tem permissão de escrita neste repositório no GitHub. O login usa OAuth do GitHub, e o retorno é tratado por um Worker próprio (`src/worker.js`).
+- 🚀 **Publicação:** cada **Publicar** no painel vira um commit na `main`, e a Cloudflare põe no ar em cerca de 1 minuto.
+- 🖼️ **Fotos:** são reduzidas **no próprio navegador** antes de subir (1280 px, WebP, sem dados de GPS/câmera).
+- 🛡️ **Texto seguro:** a vitrine escreve tudo via `textContent`, então nada digitado no painel vira HTML.
+
+O Client ID do OAuth fica em `wrangler.jsonc`. O **Client Secret** é um secret da Cloudflare (`GITHUB_CLIENT_SECRET`) e nunca entra no repositório.
+
+---
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    V["👤 Visitante"] -->|HTTPS| CF["☁️ Cloudflare<br/>arquivos estáticos + headers"]
+    CF --> S["📄 Site<br/>HTML · CSS · JS"]
+    S -->|"Quero esse / Orçamento"| W["💬 WhatsApp da loja"]
+    S -.->|"só com consentimento"| GA["📊 Google Analytics 4"]
+
+    E["🧑‍💼 Equipe da loja"] -->|"/admin"| P["🛠️ Painel Decap CMS"]
+    P -->|"login OAuth (Worker)"| GH["🐙 GitHub"]
+    P -->|"commit do vitrine.json"| GH
+    GH -->|"push na main"| B["⚙️ Workers Builds"]
+    B -->|"deploy (~1 min)"| CF
+```
+
+Não há banco de dados nem servidor para manter: o GitHub guarda o conteúdo e a Cloudflare serve o site, tudo no plano gratuito.
 
 ---
 
 ## Qualidade medida
 
-Lighthouse (perfil celular, servidor local), antes e depois da auditoria de dezembro/2026:
+[Lighthouse](https://developer.chrome.com/docs/lighthouse) no perfil **celular**, medido no site publicado em dezembro de 2026:
 
-| Métrica | Antes | Depois |
+| Métrica | Landing (início do projeto) | Site institucional |
 |---|---|---|
-| Performance | 81 | 88–93 |
-| Acessibilidade | 94 | 100 |
-| Boas práticas | 93 | 96 |
-| SEO | 100 | 100 |
-| CLS | 0,045 | 0,012 |
-| Peso total | 1.552 KB | 1.275 KB |
+| Performance | 81 | **98–100** |
+| Acessibilidade | 94 | **100** |
+| Boas práticas | 93 | 93* |
+| SEO | 100 | **100** |
+| LCP (maior elemento visível) | — | **1,7–2,3 s** |
+| CLS (estabilidade do layout) | 0,045 | **0** |
+| Peso da página inicial | 1.552 KB | **545 KB** |
+
+\* O único ponto descontado é um script de estatísticas que a própria Cloudflare injeta (Web Analytics). A CSP do site o bloqueia de propósito. Desligando esse recurso no painel da Cloudflare, a nota vai a 100.
+
+Além do Lighthouse, todas as páginas passam no **axe-core** sem violações, no computador e no celular.
+
+---
+
+## Tecnologias
+
+### Front-end
+- **HTML5** semântico e acessível (WCAG 2.2 AA, verificado com axe-core)
+- **CSS3** responsivo, sem frameworks; fontes **Manrope** e **Space Grotesk** hospedadas no próprio site
+- **JavaScript vanilla**, sem dependências: menu, slideshow, vitrine, formulário, cookies e eventos
+- Imagens em **WebP responsivo** (`srcset`), com pré-carregamento da imagem principal
+
+### Infraestrutura e segurança
+- **Cloudflare Workers** (arquivos estáticos e deploy contínuo pela `main`)
+- **Worker de OAuth** com proteção por `state`, cookie `HttpOnly` e CSP com *nonce*
+- **Headers (`_headers`)**: Content-Security-Policy restritiva, HSTS, `X-Frame-Options`, `Permissions-Policy` e cache
+- **Domínio próprio** `.com.br` com DNS na Cloudflare e HTTPS obrigatório
+
+### SEO, analytics e privacidade
+- **Schema.org (JSON-LD)** de *FurnitureStore*: endereço, coordenadas, horários, formas de pagamento e redes sociais
+- **Open Graph** com imagem 1200×630 para prévia no WhatsApp e nas redes sociais
+- **Google Search Console** com `sitemap.xml`, `robots.txt` e `canonical` em todas as páginas
+- **Google Analytics 4** com consentimento (LGPD) e eventos de conversão
 
 ---
 
 ## Estrutura do projeto
 
 ```
-/                     Site institucional (URLs limpas: /sobre, /contato...)
-├── index.html        Início
-├── sobre.html, produtos.html, depoimentos.html, faq.html
-├── contato.html      Contato, mapa e formulário de orçamento (WhatsApp)
-├── privacidade.html  Política de Privacidade (LGPD)
-├── 404.html          Página de erro (caminhos absolutos)
-├── _headers          Headers HTTP (segurança e cache), aplicados pela Cloudflare
-├── _redirects        Redirecionamentos 301 (antigo /principal/*)
-├── wrangler.jsonc    Configuração do Cloudflare Workers
-├── .assetsignore     Arquivos do repositório que não são publicados
-├── src/worker.js     Login do painel (OAuth do GitHub) em /oauth/*
+/
+├── index.html              Início
+├── sobre.html              Sobre Nós
+├── produtos.html           Vitrine
+├── depoimentos.html        Avaliações de clientes
+├── faq.html                Perguntas frequentes
+├── contato.html            Contato, mapa e formulário de orçamento
+├── privacidade.html        Política de Privacidade (LGPD)
+├── 404.html                Página de erro
+│
 ├── css/institucional.css   Estilos do site
-├── js/institucional.js     Menu, hero, cookies (LGPD), formulário e eventos do GA4
-├── js/vitrine.js           Monta a vitrine a partir de dados/vitrine.json
+├── js/institucional.js     Menu, slideshow, cookies, formulário e eventos do GA4
+├── js/vitrine.js           Monta a vitrine a partir do JSON
 ├── dados/vitrine.json      Produtos e categorias (editados pelo painel)
-├── fonts/            Manrope e Space Grotesk (woff2) + licenças OFL
-├── imagens/          Fotos, ícones, logos e og-image.jpg
-├── robots.txt / sitemap.xml
-└── admin/            Painel da vitrine (Decap CMS hospedado em admin/vendor/)
+├── imagens/                Fotos, ícones, logos e og-image.jpg
+├── fonts/                  Manrope e Space Grotesk (woff2) + licenças OFL
+│
+├── admin/                  Painel da vitrine (Decap CMS em admin/vendor/)
+├── src/worker.js           Login do painel (OAuth do GitHub) em /oauth/*
+│
+├── _headers                Headers HTTP de segurança e cache
+├── _redirects              Redirecionamentos 301 (endereços antigos)
+├── wrangler.jsonc          Configuração do Cloudflare Workers
+├── .assetsignore           Arquivos do repositório que não são publicados
+├── robots.txt · sitemap.xml
+└── assets/                 Imagens deste README (não publicadas)
 ```
 
-> A antiga landing page (uma página só) está preservada no histórico do Git,
-> no commit `87f1842`.
-
-```
-```
+---
 
 ## Como rodar localmente
 
-Não há build nem dependências. Na pasta do projeto:
+Não há build nem dependências. Na pasta do projeto, rode:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-e abra `http://localhost:8000`.
+Depois abra `http://localhost:8000`.
 
-> Os headers de `_headers` só são aplicados pela Cloudflare. Para simular o ambiente
-> completo (headers, URLs sem `.html`, 404 e o Worker), use `npx wrangler dev`.
+Para simular o ambiente completo (headers, URLs sem `.html`, 404, redirecionamentos e o Worker), use:
 
-## Painel da vitrine
+```bash
+npx wrangler dev
+```
 
-Os produtos da página `/produtos` vêm de `dados/vitrine.json`.
-Esse arquivo é editado pelo painel em **`/admin/`** ([Decap CMS](https://decapcms.org), MIT):
+Para testar o painel sem login:
+1. Adicione `local_backend: true` ao `admin/config.yml` (não publique essa linha).
+2. Rode na pasta do projeto:
 
-- Entra quem tem permissão de escrita neste repositório no GitHub.
-- Cada **Publicar** vira um commit na `main` e a Cloudflare publica em cerca de 1 minuto.
-- Fotos enviadas vão para `imagens/produtos/` e são reduzidas no próprio navegador
-  (1280 px, WebP, sem metadados de GPS/câmera) antes de subir.
-- A vitrine escreve todo texto via `textContent`: nada digitado no painel vira HTML.
+```bash
+npx decap-server
+```
 
-Configuração: `admin/config.yml`. O login usa um OAuth App do GitHub: o `src/worker.js`
-recebe o retorno do GitHub em `/oauth/callback` e entrega o token ao painel. O Client ID
-fica em `wrangler.jsonc`; o Client Secret é cadastrado na Cloudflare como secret
-`GITHUB_CLIENT_SECRET` e nunca vai para o repositório.
-
-Para testar o painel localmente sem login, adicione `local_backend: true` ao
-`admin/config.yml` (não publique essa linha) e rode `npx decap-server` na pasta do projeto.
+---
 
 ## Deploy
 
-Todo push na branch `main` é publicado automaticamente pela Cloudflare (Workers Builds). Para desfazer uma publicação, use **Deployments → (versão anterior) → Rollback** no painel da Cloudflare.
+Todo push na `main` é publicado automaticamente pela Cloudflare (Workers Builds) em cerca de 1 minuto. Para voltar a uma versão anterior, use **Deployments → (versão anterior) → Rollback** no painel da Cloudflare.
 
-As mudanças são agrupadas antes de ir para a `main`, para publicar menos vezes.
+As mudanças de código são agrupadas numa branch e vão para a `main` juntas, para publicar menos vezes.
+
+---
+
+## Linha do tempo
+
+1. **Landing page:** uma página só, com foco em SEO local e WhatsApp. Ela segue preservada no histórico do Git, no commit `87f1842`.
+2. **Auditoria 360°:** performance, acessibilidade, segurança (CSP, headers) e adequação à LGPD.
+3. **Site institucional:** 7 páginas com nova identidade visual, construídas em paralelo e lançadas no lugar da landing.
+4. **Vitrine + painel:** catálogo por ambiente que a equipe da loja edita sozinha.
+5. **Migração para a Cloudflare:** hospedagem, DNS e login do painel saem do Netlify, sem custo.
 
 ---
 
 ## O que aprendi
 
-Durante esse projeto aprendi na prática:
-
-- Estruturação semântica em HTML, CSS e JS
-- SEO Local
-- Schema.org
-- Deploy com Netlify e migração para Cloudflare Workers
-- Versionamento com Git
-- Configuração do Google Analytics
-- Google Search Console
-- Organização de projetos Front-End
-- Integração de Front-end com Back-End como Serviço (Supabase)
+- Estruturação semântica e acessível em HTML, CSS e JavaScript
+- SEO local, Schema.org e Google Search Console
+- Google Analytics 4 com consentimento e eventos de conversão
+- LGPD na prática: banner de cookies, Política de Privacidade e coleta mínima de dados
+- Segurança web: Content-Security-Policy, headers HTTP e fluxo OAuth
+- CMS baseado em Git (Decap CMS) para conteúdo sem banco de dados
+- Deploy com Netlify e migração para Cloudflare Workers, incluindo DNS e domínio próprio
+- Versionamento com Git e organização de projetos front-end
+- Integração de front-end com Back-End como Serviço (Supabase)
 - Manipulação de banco de dados PostgreSQL e APIs RESTful
-- Configuração de políticas de segurança no banco de dados (RLS - Row Level Security)
-
----
-
-## Autor
-
-Desenvolvido por **Kadmiel Fernandes**  
-_Estudante de Desenvolvimento Full Stack
-Apaixonado por criar soluções web, aprender novas tecnologias e transformar ideias em projetos reais._
-
-- 💼 **LinkedIn:** [https://www.linkedin.com/in/kadmiel-fernandes-a5704a251](https://www.linkedin.com/in/kadmiel-fernandes-a5704a251)
-- 🌐 **Website:** [skinaomoveis.com.br](https://skinaomoveis.com.br)
+- Políticas de segurança no banco de dados (RLS, Row Level Security)
 
 ---
 
 ## Próximos passos
 
 - [x] Formulário de orçamento integrado ao WhatsApp
-- [x] Otimizar imagens e pontuação no Google Lighthouse
-- [x] Adequação à LGPD (consentimento de cookies e Política de Privacidade)
+- [x] Otimização de imagens e nota alta no Lighthouse
+- [x] Adequação à LGPD
 - [x] Site institucional completo no lugar da landing
-- [x] Vitrine de produtos por ambiente com painel de edição (`/admin`)
+- [x] Vitrine por ambiente com painel de edição
+- [x] Migração para a Cloudflare
 - [ ] Evoluir futuramente para um e-commerce
+
+---
+
+## Autor
+
+Desenvolvido por **Kadmiel Fernandes**
+_Estudante de Desenvolvimento Full Stack, apaixonado por criar soluções web, aprender novas tecnologias e transformar ideias em projetos reais._
+
+- 💼 **LinkedIn:** [linkedin.com/in/kadmiel-fernandes-a5704a251](https://www.linkedin.com/in/kadmiel-fernandes-a5704a251)
+- 🌐 **Projeto no ar:** [skinaomoveis.com.br](https://skinaomoveis.com.br)
 
 ---
 
 ## Créditos de imagem
 
-- Foto de sala de estar do hero (`carrocel3`): Clay Banks, via [Unsplash](https://unsplash.com/pt-br/fotografias/uma-sala-de-estar-cheia-de-moveis-e-um-espelho-c0JoR_-2x3E) (Licença Unsplash).
-
----
+- Foto de sala de estar do slideshow (`carrocel3`): Clay Banks, via [Unsplash](https://unsplash.com/pt-br/fotografias/uma-sala-de-estar-cheia-de-moveis-e-um-espelho-c0JoR_-2x3E) (Licença Unsplash).
 
 ## Licença
 

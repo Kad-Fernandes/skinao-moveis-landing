@@ -8,4 +8,5 @@ wrangler.jsonc
 .wrangler
 .dev.vars
 README.md
+assets
 .gitignore
