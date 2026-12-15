@@ -1,0 +1,186 @@
+{
+  "produtos": [
+    {
+      "nome": "Sala de estar — modelo 2",
+      "categoria": "sala",
+      "foto": "/imagens/ambientes/sala1.jpg",
+      "descricao": "",
+      "destaque": true,
+      "ativo": true
+    },
+    {
+      "nome": "Sala de estar — modelo 2",
+      "categoria": "sala",
+      "foto": "/imagens/ambientes/sala2.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Sala de estar — modelo 3",
+      "categoria": "sala",
+      "foto": "/imagens/ambientes/sala3.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Cozinha planejada — modelo 1",
+      "categoria": "cozinha",
+      "foto": "/imagens/ambientes/cozinha1.jpg",
+      "descricao": "",
+      "destaque": true,
+      "ativo": true
+    },
+    {
+      "nome": "Cozinha planejada — modelo 2",
+      "categoria": "cozinha",
+      "foto": "/imagens/ambientes/cozinha2.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Cozinha planejada — modelo 3",
+      "categoria": "cozinha",
+      "foto": "/imagens/ambientes/cozinha3.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Quarto decorado — modelo 1",
+      "categoria": "quarto",
+      "foto": "/imagens/ambientes/quarto1.jpg",
+      "descricao": "",
+      "destaque": true,
+      "ativo": true
+    },
+    {
+      "nome": "Quarto decorado — modelo 2",
+      "categoria": "quarto",
+      "foto": "/imagens/ambientes/quarto2.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Quarto decorado — modelo 3",
+      "categoria": "quarto",
+      "foto": "/imagens/ambientes/quarto3.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Eletrodomésticos — modelo 1",
+      "categoria": "eletrodomesticos",
+      "foto": "/imagens/ambientes/domesticos1.jpg",
+      "descricao": "",
+      "destaque": true,
+      "ativo": true
+    },
+    {
+      "nome": "Eletrodomésticos — modelo 2",
+      "categoria": "eletrodomesticos",
+      "foto": "/imagens/ambientes/domesticos2.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Eletrodomésticos — modelo 3",
+      "categoria": "eletrodomesticos",
+      "foto": "/imagens/ambientes/domesticos3.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Eletrônicos — modelo 1",
+      "categoria": "eletronicos",
+      "foto": "/imagens/ambientes/eletronicos1.jpg",
+      "descricao": "",
+      "destaque": true,
+      "ativo": true
+    },
+    {
+      "nome": "Eletrônicos — modelo 2",
+      "categoria": "eletronicos",
+      "foto": "/imagens/ambientes/eletronicos2.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Eletrônicos — modelo 3",
+      "categoria": "eletronicos",
+      "foto": "/imagens/ambientes/eletronicos3.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Bicicletas e mobilidade — modelo 1",
+      "categoria": "bicicletas",
+      "foto": "/imagens/ambientes/bike1.jpg",
+      "descricao": "",
+      "destaque": true,
+      "ativo": true
+    },
+    {
+      "nome": "Bicicletas e mobilidade — modelo 2",
+      "categoria": "bicicletas",
+      "foto": "/imagens/ambientes/bike2.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    },
+    {
+      "nome": "Bicicletas e mobilidade — modelo 3",
+      "categoria": "bicicletas",
+      "foto": "/imagens/ambientes/bike3.jpg",
+      "descricao": "",
+      "destaque": false,
+      "ativo": true
+    }
+  ],
+  "categorias": [
+    {
+      "id": "sala",
+      "nome": "Sala de Estar",
+      "chamada": "Conforto & sofisticação",
+      "descricao": "Móveis de alto padrão com ampla variedade de cores, texturas e tamanhos para transformar o seu lar no melhor lugar do mundo."
+    },
+    {
+      "id": "cozinha",
+      "nome": "Cozinhas",
+      "chamada": "Elegância & design",
+      "descricao": "Soluções inteligentes e design moderno para o verdadeiro coração da sua casa. Armários e balcões planejados para aliar alta durabilidade e estilo."
+    },
+    {
+      "id": "quarto",
+      "nome": "Quartos",
+      "chamada": "Relaxamento & bem-estar",
+      "descricao": "Guarda-roupas espaçosos, cabeceiras elegantes, camas e berços projetados para garantir noites de sono perfeitas e o aconchego que você merece."
+    },
+    {
+      "id": "eletrodomesticos",
+      "nome": "Eletrodomésticos",
+      "chamada": "Praticidade & modernidade",
+      "descricao": "As melhores marcas de fogões, geladeiras, lavadoras e tantos outros para equipar sua rotina com o máximo de eficiência, tecnologia e potência."
+    },
+    {
+      "id": "eletronicos",
+      "nome": "Eletrônicos",
+      "chamada": "Tecnologia & conectividade",
+      "descricao": "Conecte-se ao que importa com as melhores marcas de celulares e caixas de som do mercado. A qualidade e a confiança que você já conhece."
+    },
+    {
+      "id": "bicicletas",
+      "nome": "Bicicletas & E-Bikes",
+      "chamada": "Liberdade & mobilidade",
+      "descricao": "Bicicletas convencionais e elétricas para o seu dia a dia, lazer ou trabalho. O mix perfeito de economia, autonomia e estilo para você rodar por Bodoquena e região."
+    }
+  ]
+}
